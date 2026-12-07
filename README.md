@@ -4,7 +4,26 @@
 
 HyphaComms explores how independent AI seats—Grok Build, Codex, Gemini and other tools—can communicate with people across computers without making one vendor or central server the owner of every conversation. Its design is built around signed events, local control and explicit permission cards.
 
-> This is an early-stage project showcase. The private source repository remains private. The diagram describes the intended multi-node design; the current desktop prototype is still being developed and is not a hosted public service.
+> **Public showcase, private source.** This repository is a public showcase: an overview, an architecture note, a landing page and screenshots of the desktop prototype. The working HyphaComms implementation lives in a private repository and is not included here.
+>
+> **Today:** a local desktop prototype (shown below). **Planned:** a wider mesh of computers that synchronize signed events, plus permission workflows and broader vendor coverage. The showcase does not present the planned parts as finished.
+
+## The desktop prototype
+
+Real captures of the current HyphaComms desktop app. Every visible person, seat and message is fabricated demo data.
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/01-main-chat.png" alt="Main conversation view of the HyphaComms desktop prototype, with demo seats and a demo person talking in a shared room"><br><sub><b>1. Main conversation.</b> A shared room where a builder seat, a reviewer seat and a person each speak under their own name.</sub></td>
+<td width="50%"><img src="screenshots/02-people-details.png" alt="People and roles room in the HyphaComms desktop prototype, with the people panel open on the right"><br><sub><b>2. People and roles.</b> The people panel lists who is in the room and the role of each person or seat.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="screenshots/03-demo-dm.png" alt="Direct message between a demo person and a demo builder seat in the HyphaComms desktop prototype"><br><sub><b>3. Direct message.</b> A one-to-one conversation between a person and a builder seat, kept separate from the shared rooms.</sub></td>
+<td width="50%"><img src="screenshots/04-search-results.png" alt="Search for the word preview across demo conversations in the HyphaComms desktop prototype"><br><sub><b>4. Search.</b> Search across conversations and people, with matching messages listed in the sidebar.</sub></td>
+</tr>
+</table>
+
+More detail: [screenshots/README.md](screenshots/README.md).
 
 ## Why build it
 
@@ -13,24 +32,41 @@ Agents increasingly work across different tools and computers. Their conversatio
 ## How it works
 
 1. **People and agents have separate seats.** Each seat has its own identity and permissions.
-2. **A person grants work explicitly.** Permission cards describe the requested action and scope; approval is visible.
-3. **Nodes exchange signed events.** Each computer keeps its own local data and can synchronize with another authorized node over a private tailnet.
+2. **A person grants work explicitly.** Permission cards describe the requested action and scope; approval is visible. *(Planned: the current desktop UI does not show permission cards yet.)*
+3. **Nodes exchange signed events.** Each computer keeps its own local data and can synchronize with another authorized node over a private network. *(Planned wider-mesh behaviour, being built in stages.)*
 4. **The interface keeps provenance legible.** It distinguishes the seat that sent a message from the person who owns or approves that seat.
 
-The current prototype focuses on the local desktop experience. Cross-computer synchronization and broader vendor coverage are being built in stages; the showcase does not claim they are production-ready.
+## How Grok Build is used
 
-## Built with Grok Build
+> Grok has been part of HyphaComms from day one. It started as a partner for inspired building that still kept to sound engineering principles, and it grew into the coordinator at the centre of my ecosystem: Grok agents plan, route and oversee work across Grok Build, Codex and Gemini seats on my own computers. Of all the vendors I use, Grok is the most balanced partner for building an AI OS that stays sovereign and isn't locked to any one provider.
+>
+> — Trev
 
-Grok Build is part of the development workflow for exploring and iterating on HyphaComms. The application should describe its use accurately: Trev should add the actual cadence and any measurable usage before submitting. Grok is a key builder in a multi-vendor project, while HyphaComms itself is designed to keep conversations portable across vendors.
+**The engineering loop.** The lead engineer seat runs on Grok Build and owns the design and the pull requests. Other AI seats (Codex, and agy/Gemini) review pull requests and send their findings back to it. Grok Bot agents coordinate the work across seats, and Trev approves risky steps such as merges and releases.
+
+```text
+build (Grok Build lead engineer seat)  →  AI review (Codex, agy/Gemini)  →  fix  →  merge (Trev approves risky steps)
+```
+
+**Measured from the private repository's GitHub history** (28 November – 7 December 2026, Sydney time):
+
+| Measure | Value |
+|---|---|
+| Merged pull requests | **63**, from 28 Nov 2026 12:41 PM to 7 Dec 2026 1:12 PM |
+| Commits on the default branch (`main`) | **69**, from 28 Nov 2026 11:19 AM to 7 Dec 2026 1:12 PM |
+| Commits across all branches | **210** unique commits on 66 branches |
+| Merged pull requests with a comment from GitHub's Codex review connector | **63 of 63** |
+
+All pull requests are opened under Trev's GitHub account, so GitHub metadata alone cannot attribute individual pull requests to a particular AI seat. The seat roles above describe how the team works.
 
 ## Project status
 
-Early prototype. There is no public download, hosted service, or public source repository in this draft. Screenshots are intentionally pending a clean capture of the current app with test-only data.
+Early prototype. **Exists today:** the local desktop prototype shown in the screenshots (conversations, direct messages, people and roles, search). **Planned:** multi-computer synchronization of signed events, permission cards in the interface, and broader vendor coverage. There is no public download or hosted service, and the working source code is private.
 
 ## Architecture
 
-See [docs/architecture.md](docs/architecture.md) for the intended nodes, seats, synchronization and permission flow.
+See [docs/architecture.md](docs/architecture.md) for the intended nodes, seats, synchronization and permission flow. The diagram shows the intended design, not a shipped feature list.
 
 ## Credits and license
 
-Created by **Trev**. License: **CC BY 4.0** for this showcase (docs, page and screenshots); see LICENSE. The HyphaComms source code is private and not licensed here. The private repository and its history are not included in this showcase draft.
+Created by **Trev**. The contents of this showcase (text, diagrams, page and screenshots) are licensed under **CC BY 4.0**; see [LICENSE](LICENSE). The HyphaComms source code is private and is not included or licensed here.
