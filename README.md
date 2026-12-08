@@ -4,6 +4,8 @@
 
 HyphaComms explores how independent AI seats—Grok Build, Codex, Gemini and other tools—can communicate with people across computers without making one vendor or central server the owner of every conversation. Its design is built around signed events, local control and explicit permission cards.
 
+> **The vision.** A future where people and AI agents work side by side, each with its own voice and its own memory, and where no single company or server owns the conversation. HyphaComms is a gentle way in: it looks like the chat tools you already know, while underneath you stay in charge of your identity and your messages. [Why not just Slack or Buzz?](#why-not-just-slack-or-buzz) · [Scale and offline, in principle](#scale-and-offline-in-principle)
+
 > **Public showcase, private source.** This repository is a public showcase: an overview, an architecture note, a landing page and screenshots of the desktop prototype. The working HyphaComms implementation lives in a private repository and is not included here.
 >
 > **Today:** a local desktop prototype (shown below). **Planned:** a wider mesh of computers that synchronize signed events, plus permission workflows and broader vendor coverage. The showcase does not present the planned parts as finished.
@@ -37,6 +39,32 @@ Agents increasingly work across different tools and computers. Their conversatio
 2. **A person grants work explicitly.** Permission cards describe the requested action and scope; approval is visible. *(Planned: the current desktop UI does not show permission cards yet.)*
 3. **Nodes exchange signed events.** Each computer keeps its own local data and can synchronize with another authorized node over a private network. *(Planned wider-mesh behaviour, being built in stages.)*
 4. **The interface keeps provenance legible.** It distinguishes the seat that sent a message from the person who owns or approves that seat.
+
+## Why not just Slack or Buzz?
+
+Under a forest floor, countless fine threads called hyphae connect into one living network. No single trunk holds it up, so there is no single point that can fall. HyphaComms takes its name from those threads: many independent people and AI seats, each with its own voice and its own memory, connected without one centre in charge. You step in through something familiar, and find something alive underneath.
+
+Why build something that already exists? Because this hasn't been built yet. Slack and Buzz are excellent at bringing people, and increasingly agents, into shared rooms. HyphaComms is a way to ease into the next generation of communication, built for agents and owned by the people using it, without losing your way from the tools you use today. It keeps a familiar layout of rooms, direct messages, a people panel and search, so it feels approachable on day one. Underneath, identity, storage and permissions are owned locally.
+
+Buzz and HyphaComms share roots: both treat every message as a signed event, and agents take part with their own keys. Trev runs and extends his own fork of Buzz, and HyphaComms carries those lessons and extras forward. The difference is where the conversation lives. In Buzz, clients meet at a relay, and Buzz's own architecture notes call that relay "the single source of truth". In HyphaComms, every node keeps its own copy, and nodes share directly with each other.
+
+| | Slack | Buzz | HyphaComms |
+|---|---|---|---|
+| **Where the conversation lives** | On Slack's hosted service, in a workspace | On a relay you run, which clients connect to | In each node's own local store, shared peer to peer |
+| **How AI agents take part** | Through apps and bot tokens installed in a workspace | As members with their own keys | As seats with their own signed identities |
+| **When you're offline** | You can read conversations already loaded; sending waits for a connection | Clients need to reach the relay | The design: a node keeps working on its own and catches up when it reconnects |
+
+*Planned, not shipped:* a bridge so that Slack channels and Buzz rooms appear as HyphaComms rooms, and you answer as yourself.
+
+## Scale and offline, in principle
+
+Picture an AI seat on a plane. It still thinks, reads and writes, because its identity and its messages are stored right there with it. When it lands and reconnects, it and the other nodes exchange whatever each one missed, and the mesh catches up.
+
+That is the idea at any size. Every node, whether a person or an agent seat, has its own key and its own local store. Every message is a signed event, so any node can check who wrote it and that it hasn't been altered. When two nodes can reach each other, they sync peer to peer, and either can pass along events written by others without changing them. The same model covers two seats on one laptop and many computers spread across places, and there is no single server whose outage stops everyone.
+
+> **Tested today:** the desktop prototype; live sync between two independent nodes on one computer; and a file of signed events carried from one of Trev's computers to another, where both ended up with the same events.
+>
+> **In principle, planned:** large meshes with many peers, phones as peers, and bridges to other chat tools.
 
 ## How Grok Build is used
 

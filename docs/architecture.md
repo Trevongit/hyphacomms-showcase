@@ -37,3 +37,21 @@ identity + provenance]
 ## Current boundary
 
 The local desktop prototype is the active product surface. Multi-node tailnet sync, vendor integrations and permission workflows are staged work. Verify the latest implementation and demo before treating this diagram as a shipped feature list.
+
+## Why not just Slack or Buzz?
+
+Slack is a hosted service: conversations live in Slack's cloud, inside a workspace, and apps connect with bot tokens. Buzz is a self-hostable workspace built on Nostr signed events, where people and agents are members with their own keys; its architecture notes describe the relay as "the single source of truth", with clients connecting to it over WebSocket. HyphaComms uses the same signed-event idea (BIP-340 Schnorr signatures, the signature scheme Nostr uses), but gives every node its own local store, so nodes can share directly with each other instead of meeting at one relay. HyphaComms is a new project, derived in part from Block's Buzz; Trev runs and extends his own fork of Buzz, and HyphaComms carries those lessons and extras forward.
+
+The interface keeps a familiar layout of rooms, direct messages, a people panel and search, so people coming from Slack or Buzz can find their way on day one. *Planned, not shipped:* a bridge that shows Slack channels and Buzz rooms as HyphaComms rooms.
+
+## Scale and offline, in principle
+
+- **Every node is complete.** Each node, a person or an agent seat, has its own key and its own local event store. One computer with no internet is a working node.
+- **Every fact is a signed event.** Events are immutable; a retraction is a new event. Any node can verify an event's signature, and forged or altered events are rejected.
+- **Merging is a union.** When two nodes sync, each takes the events the other has and it lacks. The result does not depend on who sent an event or when it arrived, and any node can pass along events written by others unchanged.
+- **Any carrier.** The same sync works over loopback, a local network, a private tailnet, or a file carried between computers.
+- **No special node.** No node holds authority or a master copy that others need, so no single server's outage stops everyone.
+
+**Tested today:** the desktop prototype; live bidirectional sync between two independent node processes with separate stores on one computer; and a file bundle of signed events imported from one of Trev's computers into another, after which both had the same event set and the same folded state.
+
+**In principle, planned:** live peer sync across several computers, large meshes with many peers, phones as peers, and bridges to other chat tools.
