@@ -8,6 +8,8 @@ HyphaComms explores how independent AI seats—Grok Build, Codex, Gemini and oth
 >
 > **Today:** a local desktop prototype (shown below). **Planned:** a wider mesh of computers that synchronize signed events, plus permission workflows and broader vendor coverage. The showcase does not present the planned parts as finished.
 
+> **Built with Grok Build · multi-vendor engineering:** 63 merged PRs · 210 unique commits (across 66 branches) · 63/63 PRs with automated Codex review comments · 28 November – 7 December 2026 (Sydney time), from the private repository's GitHub history. [How Grok Build is used](#how-grok-build-is-used)
+
 ## The desktop prototype
 
 Real captures of the current HyphaComms desktop app. Every visible person, seat and message is fabricated demo data.
@@ -23,7 +25,7 @@ Real captures of the current HyphaComms desktop app. Every visible person, seat 
 </tr>
 </table>
 
-More detail: [screenshots/README.md](screenshots/README.md).
+Click any screenshot to see it at full size. More detail: [screenshots/README.md](screenshots/README.md).
 
 ## Why build it
 
