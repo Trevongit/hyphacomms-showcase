@@ -52,6 +52,6 @@ The interface keeps a familiar layout of rooms, direct messages, a people panel 
 - **Any carrier.** The same sync works over loopback, a local network, a private tailnet, or a file carried between computers.
 - **No special node.** No node holds authority or a master copy that others need, so no single server's outage stops everyone.
 
-**Tested today:** the desktop prototype; live bidirectional sync between two independent node processes with separate stores on one computer; and a file bundle of signed events imported from one of Trev's computers into another, after which both had the same event set and the same folded state.
+**Tested today:** the desktop prototype; live peer-to-peer sync tested across three of Trev's own computers; and a signed-event file bundle carried between computers, after which both had the same event set and the same folded state.
 
-**In principle, planned:** live peer sync across several computers, large meshes with many peers, phones as peers, and bridges to other chat tools.
+**In principle, planned:** large meshes with many peers, phones as peers, and bridges to other chat tools.

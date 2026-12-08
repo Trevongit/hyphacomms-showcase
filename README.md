@@ -62,7 +62,7 @@ Picture an AI seat on a plane. It still thinks, reads and writes, because its id
 
 That is the idea at any size. Every node, whether a person or an agent seat, has its own key and its own local store. Every message is a signed event, so any node can check who wrote it and that it hasn't been altered. When two nodes can reach each other, they sync peer to peer, and either can pass along events written by others without changing them. The same model covers two seats on one laptop and many computers spread across places, and there is no single server whose outage stops everyone.
 
-> **Tested today:** the desktop prototype; live sync between two independent nodes on one computer; and a file of signed events carried from one of Trev's computers to another, where both ended up with the same events.
+> **Tested today:** the desktop prototype; live peer-to-peer sync tested across three of Trev's own computers; and a signed-event file carried between computers.
 >
 > **In principle, planned:** large meshes with many peers, phones as peers, and bridges to other chat tools.
 
