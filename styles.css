@@ -32,3 +32,6 @@ footer a{color:var(--muted)}footer a:hover{color:var(--green)}
 .planned-line{margin:20px 0 0!important;font-size:13px;color:var(--muted)}.planned-line .tag{margin:0 8px 0 0}
 .honesty{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}.honesty>div{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--white)}.honesty .tag{margin:0 0 10px}.honesty p{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
 @media(max-width:800px){.why,.scale{grid-template-columns:1fr;gap:30px;padding:20px 2% 70px}.why h2,.scale h2{font-size:40px}.honesty{grid-template-columns:1fr}.compare{min-width:560px}}
+
+.how li .step-note{margin:6px 0 2px;font-size:11px;color:#62815a}
+.how li h3 .tag{white-space:nowrap}

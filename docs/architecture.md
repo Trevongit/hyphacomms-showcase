@@ -36,7 +36,7 @@ identity + provenance]
 
 ## Current boundary
 
-The local desktop prototype is the active product surface. Multi-node tailnet sync, vendor integrations and permission workflows are staged work. Verify the latest implementation and demo before treating this diagram as a shipped feature list.
+The local desktop prototype is the active product surface, and peer-to-peer sync has been tested at small scale, live across three of Trev's own computers. Wider deployment, vendor integrations and permission workflows are planned. Verify the latest implementation and demo before treating this diagram as a shipped feature list.
 
 ## Why not just Slack or Buzz?
 
@@ -54,4 +54,4 @@ The interface keeps a familiar layout of rooms, direct messages, a people panel 
 
 **Tested today:** the desktop prototype; live peer-to-peer sync tested across three of Trev's own computers; and a signed-event file bundle carried between computers, after which both had the same event set and the same folded state.
 
-**In principle, planned:** large meshes with many peers, phones as peers, and bridges to other chat tools.
+**In principle, planned:** wider deployment, including large meshes with many peers, phones as peers, bridges to other chat tools, permission cards in the interface and broader vendor coverage.

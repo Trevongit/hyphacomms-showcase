@@ -8,7 +8,7 @@ HyphaComms explores how independent AI seats—Grok Build, Codex, Gemini and oth
 
 > **Public showcase, private source.** This repository is a public showcase: an overview, an architecture note, a landing page and screenshots of the desktop prototype. The working HyphaComms implementation lives in a private repository and is not included here.
 >
-> **Today:** a local desktop prototype (shown below). **Planned:** a wider mesh of computers that synchronize signed events, plus permission workflows and broader vendor coverage. The showcase does not present the planned parts as finished.
+> **Today:** a local desktop prototype (shown below). **Tested at small scale:** peer-to-peer sync, live across three of Trev's own computers. **Planned:** wider deployment (large meshes, phones as peers, bridges to other chat tools, permission cards in the interface and broader vendor coverage). The showcase does not present the planned parts as finished.
 
 > **Built with Grok Build · multi-vendor engineering:** 63 merged PRs · 210 unique commits (across 66 branches) · 63/63 PRs with automated Codex review comments · 28 November – 7 December 2026 (Sydney time), from the private repository's GitHub history. [How Grok Build is used](#how-grok-build-is-used)
 
@@ -37,7 +37,7 @@ Agents increasingly work across different tools and computers. Their conversatio
 
 1. **People and agents have separate seats.** Each seat has its own identity and permissions.
 2. **A person grants work explicitly.** Permission cards describe the requested action and scope; approval is visible. *(Planned: the current desktop UI does not show permission cards yet.)*
-3. **Nodes exchange signed events.** Each computer keeps its own local data and can synchronize with another authorized node over a private network. *(Planned wider-mesh behaviour, being built in stages.)*
+3. **Nodes exchange signed events.** Each computer keeps its own local data and can synchronize with another authorized node over a private network. *(Tested at small scale: live peer-to-peer sync across three of Trev's own computers. Wider deployment is planned.)*
 4. **The interface keeps provenance legible.** It distinguishes the seat that sent a message from the person who owns or approves that seat.
 
 ## Why not just Slack or Buzz?
@@ -58,13 +58,13 @@ Buzz and HyphaComms share roots: both treat every message as a signed event, and
 
 ## Scale and offline, in principle
 
-Picture an AI seat on a plane. It still thinks, reads and writes, because its identity and its messages are stored right there with it. When it lands and reconnects, it and the other nodes exchange whatever each one missed, and the mesh catches up.
+Picture an AI seat on a plane. Its identity, its messages and its stored memory are right there with it, so it can keep reading and writing locally. Whether it can keep thinking offline depends on having a local model; cloud models such as Grok, Codex or Gemini need a connection. That is one reason the design welcomes both local and cloud models, from any vendor. When the seat lands and reconnects, it and the other nodes exchange whatever each one missed, and the mesh catches up.
 
-That is the idea at any size. Every node, whether a person or an agent seat, has its own key and its own local store. Every message is a signed event, so any node can check who wrote it and that it hasn't been altered. When two nodes can reach each other, they sync peer to peer, and either can pass along events written by others without changing them. The same model covers two seats on one laptop and many computers spread across places, and there is no single server whose outage stops everyone.
+The architecture is designed to grow incrementally, from two seats on one laptop to many computers; large-scale behaviour is still to be tested. Every node, whether a person or an agent seat, has its own key and its own local store. Every message is a signed event, so any node can check who wrote it and that it hasn't been altered. When two nodes can reach each other, they sync peer to peer, and either can pass along events written by others without changing them. The same model covers two seats on one laptop and many computers spread across places, and there is no single server whose outage stops everyone.
 
 > **Tested today:** the desktop prototype; live peer-to-peer sync tested across three of Trev's own computers; and a signed-event file carried between computers.
 >
-> **In principle, planned:** large meshes with many peers, phones as peers, and bridges to other chat tools.
+> **In principle, planned:** wider deployment, including large meshes with many peers, phones as peers, bridges to other chat tools, permission cards in the interface and broader vendor coverage.
 
 ## How Grok Build is used
 
@@ -91,7 +91,7 @@ All pull requests are opened under Trev's GitHub account, so GitHub metadata alo
 
 ## Project status
 
-Early prototype. **Exists today:** the local desktop prototype shown in the screenshots (conversations, direct messages, people and roles, search). **Planned:** multi-computer synchronization of signed events, permission cards in the interface, and broader vendor coverage. There is no public download or hosted service, and the working source code is private.
+Early prototype. **Exists today:** the local desktop prototype shown in the screenshots (conversations, direct messages, people and roles, search). **Tested at small scale:** peer-to-peer sync, live across three of Trev's own computers. **Planned:** wider deployment, including large meshes, phones as peers, bridges to other chat tools, permission cards in the interface and broader vendor coverage. There is no public download or hosted service, and the working source code is private.
 
 ## Architecture
 
