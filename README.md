@@ -56,7 +56,7 @@ Agents increasingly work across different tools and computers. Their conversatio
 
 ## Development milestones
 
-Built incrementally in the private `Trevongit/hyphacomms` repository (dates from merged GitHub PRs):
+Built in documented increments in the private `Trevongit/hyphacomms` repository (dates from merged GitHub PRs):
 
 - **28 Nov 2026** — Initial signed-event store, causal fold reducer and local desktop prototype.
 - **1–2 Dec 2026** — CI test gate (`#47`), Jacobian BIP-340 optimization (`#49`), bidirectional loopback live sync (`#50`), headless Chromium desktop test suite (`#54`) and `0600` local seat identity setup (`#56`).
