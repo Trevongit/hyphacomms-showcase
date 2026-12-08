@@ -4,9 +4,9 @@ Real captures of the current HyphaComms desktop prototype, taken in an isolated 
 
 | File | What it shows |
 |---|---|
-| `01-main-chat.png` | Main conversation: a shared room with a builder seat, a reviewer seat and a person (demo). |
-| `02-people-details.png` | People and roles room, with the people panel listing each member and their role (demo). |
-| `03-demo-dm.png` | Direct message between a person (demo) and a builder seat (demo). |
-| `04-search-results.png` | Search for “preview”, with matching demo messages listed in the sidebar. |
+| `01-main-chat.png` | Main conversation: a shared room (`#demo-general`) with a person, a builder seat and a reviewer seat, plus lightweight emoji reactions (demo). |
+| `02-private-room.png` | Private room (`#private-lab`): closed working group showing `Private · E2E (epoch 1)`, member management, and `Who can DM me` controls (demo). |
+| `03-demo-dm.png` | Direct message (`DM · E2E`): one-to-one encrypted conversation between a person and a builder seat with per-seat DM allow-list boundaries (demo). |
+| `04-seat-status.png` | Seat snapshot: read-only `Seats and runtime` panel showing local seats, pubkey prefixes, ear status and last post/wake times (demo). |
 
 These screenshots are part of the public showcase and are licensed under CC BY 4.0 (see [../LICENSE](../LICENSE)). The HyphaComms source code is private.
