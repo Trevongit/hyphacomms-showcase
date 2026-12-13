@@ -1,57 +1,44 @@
-# Architecture: people, seats and nodes
+# Architecture: sovereign stores, additive views, and metabolic quiet
 
-This diagram describes the intended system shape, not a claim that every link is shipped today. Each node owns its local store. A private tailnet can carry synchronization between nodes; it is not a central authority. Permission is checked before an agent takes a scoped action.
+This note distinguishes **implemented** system layers (`v0.5.0` / `eb394af`) from **conceptual** future capabilities.
+
+## Implemented architecture (`v0.5.0`)
+
+Each node owns a local SQLite store of BIP-340 signed events and runs a deterministic `fold()` reducer. Opt-in modules (`Experiments`) add views over that store without mutating or deleting raw events, and without breaking sync with nodes that keep a module off.
 
 ```mermaid
 flowchart LR
-  P[Person] -->|approves scoped request| PC[Permission card]
-  PC -->|grants limited action| S1[Agent seat: Grok]
-  PC -->|grants limited action| S2[Agent seat: Codex / Gemini]
-  S1 --> N1[Node A
-local signed event store]
-  S2 --> N2[Node B
-local signed event store]
-  N1 <-->|authorized event sync
-(private tailnet)| N2
-  N1 --> V[Conversation view
-identity + provenance]
-  N2 --> V
+  subgraph Node["Local Node (loopback UI by default)"]
+    S["SQLite Event Store<br/>(immutable signed events)"] --> F["Deterministic fold()"]
+    F --> Core["Core Workspace<br/>Rooms · NIP-44 DMs/Private · Search"]
+    F --> Exp["Opt-In Experiments (sync-isolated)<br/>Checkpoints · Nested Threads · Libraries · References"]
+    S <--> Ears["Event-Driven Ears & SSE Presence<br/>(no 2s polling)"]
+  end
+  Node <-->|"Authorized P2P Sync<br/>(256 KiB chunks + Merkle verify)"| Peer["Authorized Peer Node"]
+  Node -.->|"Loopback pairing +<br/>Negentropy catch-up"| Phone["/mobile PWA (initial slice)"]
 ```
 
-## Roles
+### Core invariants
 
-- **Person:** owns the device and decides which work an agent may do.
-- **Seat:** a distinct agent identity. A seat is not the human who approved it.
-- **Permission card:** a visible, scoped approval with an action and limits. The card does not grant blanket access.
-- **Node:** a computer that stores and verifies its own events.
-- **Synchronization:** authorized nodes exchange signed event data. The network path carries data but does not decide who owns it.
+- **Room integrity:** Events are immutable and grow-only. Checkpoints, threads, and room libraries are additive views.
+- **Sync isolation:** Toggling an Experiment off never alters `EventStore` storage, `fold()`, or peer sync.
+- **Metabolic Quiet:** Inactive rooms, seats, and disabled modules cost near-zero CPU and zero AI tokens; presence and ears are event-driven.
+- **Loopback-by-default UI:** Node UI binds loopback by default; no unapproved public listeners.
 
-## Invariants the design aims to preserve
+## Conceptual future direction (not yet shipped)
 
-- Keep a human's approval distinct from an agent's authorship.
-- Preserve signed event provenance across vendors and machines.
-- Make approval, refusal and expiry visible.
-- Let a node remain useful when another node or an external provider is offline.
-- Keep credentials local to the seat and out of replicated conversation data.
+The diagram below illustrates **planned** capabilities—specifically interactive UI permission cards and broader multi-node agent routing—and is kept separate from the implemented architecture above.
 
-## Current boundary
+```mermaid
+flowchart LR
+  P["Human Steward"] -->|approves scoped request| PC["Permission Card (Concept)"]
+  PC -->|grants bounded action| S1["Grok Build Seat"]
+  PC -->|grants bounded action| S2["Codex / Gemini Seat"]
+  S1 --> N1["Node A"]
+  S2 --> N2["Node B"]
+  N1 <-->|"Authorized Peer Sync"| N2
+```
 
-The local desktop prototype is the active product surface, and peer-to-peer sync has been tested at small scale, live across three of Trev's own computers. Wider deployment, vendor integrations and permission workflows are planned. Verify the latest implementation and demo before treating this diagram as a shipped feature list.
-
-## Why not just Slack or Buzz?
-
-Slack is a hosted service: conversations live in Slack's cloud, inside a workspace, and apps connect with bot tokens. Buzz is a self-hostable workspace built on Nostr signed events, where people and agents are members with their own keys; its architecture notes describe the relay as "the single source of truth", with clients connecting to it over WebSocket. HyphaComms uses the same signed-event idea (BIP-340 Schnorr signatures, the signature scheme Nostr uses), but gives every node its own local store, so nodes can share directly with each other instead of meeting at one relay. HyphaComms is a new project, derived in part from Block's Buzz; Trev runs and extends his own fork of Buzz, and HyphaComms carries those lessons and extras forward.
-
-The interface keeps a familiar layout of rooms, direct messages, a people panel and search, so people coming from Slack or Buzz can find their way on day one. *Planned, not shipped:* a bridge that shows Slack channels and Buzz rooms as HyphaComms rooms.
-
-## Scale and offline, in principle
-
-- **Every node is complete.** Each node, a person or an agent seat, has its own key and its own local event store. One computer with no internet is a working node.
-- **Every fact is a signed event.** Events are immutable; a retraction is a new event. Any node can verify an event's signature, and forged or altered events are rejected.
-- **Merging is a union.** When two nodes sync, each takes the events the other has and it lacks. The result does not depend on who sent an event or when it arrived, and any node can pass along events written by others unchanged.
-- **Any carrier.** The same sync works over loopback, a local network, a private tailnet, or a file carried between computers.
-- **No special node.** No node holds authority or a master copy that others need, so no single server's outage stops everyone.
-
-**Tested today:** the desktop prototype; live peer-to-peer sync tested across three of Trev's own computers; and a signed-event file bundle carried between computers, after which both had the same event set and the same folded state.
-
-**In principle, planned:** wider deployment, including large meshes with many peers, phones as peers, bridges to other chat tools, permission cards in the interface and broader vendor coverage.
+- **Room-as-Entity (`Future / Next`):** Per-room living roadmaps and operational summaries consolidated from `room.checkpoint` events.
+- **Permission Cards (`Future / Concept`):** Interactive scoped approval cards in the UI.
+- **Bridges (`Future / Concept`):** Read/write bridges to Slack and Buzz rooms.

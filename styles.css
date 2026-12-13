@@ -54,3 +54,32 @@ footer a{color:var(--muted)}footer a:hover{color:var(--green)}
 .milestone-list b{color:var(--ink);font-weight:600}
 @media(max-width:800px){.expenditure,.milestones{grid-template-columns:1fr;gap:30px;padding:20px 2% 70px}.expenditure h2,.milestones h2{font-size:40px}}
 @media(max-width:520px){.milestone-list li{grid-template-columns:1fr;gap:4px}}
+
+/* --- Second Edition (2026-12-14): capability grid, maturity tags, benchmark table, edition link --- */
+.edition-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;margin:20px 0 0;background:#e9eddf;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--muted)}
+.edition-bar a{color:var(--green);font-weight:600;text-decoration:none}.edition-bar a:hover{text-decoration:underline}
+.tag-impl{border-color:#b8cbb0;color:var(--green);background:#e3efd2;margin:0 6px 0 0}
+.tag-exp{border-color:#b4c7d6;color:#2c5270;background:#e6eff6;margin:0 6px 0 0}
+.tag-partial{border-color:#c9b98a;color:#7a6430;background:#f6efd9;margin:0 6px 0 0}
+.tag-future{border-color:#cfc9d9;color:#5a4d70;background:#f0edf6;margin:0 6px 0 0}
+.cap-section{padding:30px 0 80px}
+.cap-section .section-head{max-width:680px;margin-bottom:32px}
+.cap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.cap-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.cap-card h3{font:600 17px Manrope,sans-serif;margin:10px 0 8px;letter-spacing:-.02em;color:var(--ink)}
+.cap-card p{margin:0;font-size:13px;line-height:1.65;color:var(--muted)}
+.cap-card code{font-family:'DM Mono',monospace;font-size:11px;background:#eef1e6;padding:1px 5px;border-radius:4px;color:var(--ink)}
+.bench-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.bench{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}
+.bench th,.bench td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.bench thead th{font:500 10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:#f1f3ea}
+.bench tbody tr:last-child td{border-bottom:0}
+.bench td{color:var(--ink);font-family:'DM Mono',monospace;font-size:12px}
+.arch-diagram{margin:26px 0 0;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px}
+.arch-diagram .eyebrow{margin-bottom:12px}
+.arch-layers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.arch-box{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#f8f9f3}
+.arch-box h4{margin:0 0 6px;font:600 13px Manrope,sans-serif;color:var(--green)}
+.arch-box p{margin:0;font-size:12px;line-height:1.55;color:var(--muted)}
+.exp-body,.why-body,.grok-body,.cap-card{min-width:0}
+@media(max-width:800px){.cap-grid,.arch-layers{grid-template-columns:1fr}}
