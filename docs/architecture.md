@@ -8,7 +8,7 @@ Each node owns a local SQLite store of BIP-340 signed events and runs a determin
 
 ```mermaid
 flowchart LR
-  subgraph Node["Local Node (127.0.0.1 UI by default)"]
+  subgraph Node["Local Node (loopback UI by default)"]
     S["SQLite Event Store<br/>(immutable signed events)"] --> F["Deterministic fold()"]
     F --> Core["Core Workspace<br/>Rooms · NIP-44 DMs/Private · Search"]
     F --> Exp["Opt-In Experiments (sync-isolated)<br/>Checkpoints · Nested Threads · Libraries · References"]
@@ -23,7 +23,7 @@ flowchart LR
 - **Room integrity:** Events are immutable and grow-only. Checkpoints, threads, and room libraries are additive views.
 - **Sync isolation:** Toggling an Experiment off never alters `EventStore` storage, `fold()`, or peer sync.
 - **Metabolic Quiet:** Inactive rooms, seats, and disabled modules cost near-zero CPU and zero AI tokens; presence and ears are event-driven.
-- **Loopback-by-default UI:** Node UI binds `127.0.0.1` by default; no unapproved public listeners.
+- **Loopback-by-default UI:** Node UI binds loopback by default; no unapproved public listeners.
 
 ## Conceptual future direction (not yet shipped)
 
