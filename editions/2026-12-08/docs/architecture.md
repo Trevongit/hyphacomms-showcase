@@ -36,11 +36,11 @@ identity + provenance]
 
 ## Current boundary
 
-The local desktop prototype is the active product surface, and peer-to-peer sync has been tested at small scale, live across three of Trev's own computers. Wider deployment, vendor integrations and permission workflows are planned. Verify the latest implementation and demo before treating this diagram as a shipped feature list.
+The local desktop prototype is the active product surface, and peer-to-peer sync has been tested at small scale, live across three of the steward's own computers. Wider deployment, vendor integrations and permission workflows are planned. Verify the latest implementation and demo before treating this diagram as a shipped feature list.
 
 ## Why not just Slack or Buzz?
 
-Slack is a hosted service: conversations live in Slack's cloud, inside a workspace, and apps connect with bot tokens. Buzz is a self-hostable workspace built on Nostr signed events, where people and agents are members with their own keys; its architecture notes describe the relay as "the single source of truth", with clients connecting to it over WebSocket. HyphaComms uses the same signed-event idea (BIP-340 Schnorr signatures, the signature scheme Nostr uses), but gives every node its own local store, so nodes can share directly with each other instead of meeting at one relay. HyphaComms is a new project, derived in part from Block's Buzz; Trev runs and extends his own fork of Buzz, and HyphaComms carries those lessons and extras forward.
+Slack is a hosted service: conversations live in Slack's cloud, inside a workspace, and apps connect with bot tokens. Buzz is a self-hostable workspace built on Nostr signed events, where people and agents are members with their own keys; its architecture notes describe the relay as "the single source of truth", with clients connecting to it over WebSocket. HyphaComms uses the same signed-event idea (BIP-340 Schnorr signatures, the signature scheme Nostr uses), but gives every node its own local store, so nodes can share directly with each other instead of meeting at one relay. HyphaComms is a new project, derived in part from Block's Buzz; the project steward runs and extends a personal fork of Buzz, and HyphaComms carries those lessons and extras forward.
 
 The interface keeps a familiar layout of rooms, direct messages, a people panel and search, so people coming from Slack or Buzz can find their way on day one. *Planned, not shipped:* a bridge that shows Slack channels and Buzz rooms as HyphaComms rooms.
 
@@ -52,6 +52,6 @@ The interface keeps a familiar layout of rooms, direct messages, a people panel 
 - **Any carrier.** The same sync works over loopback, a local network, a private tailnet, or a file carried between computers.
 - **No special node.** No node holds authority or a master copy that others need, so no single server's outage stops everyone.
 
-**Tested today:** the desktop prototype; live peer-to-peer sync tested across three of Trev's own computers; and a signed-event file bundle carried between computers, after which both had the same event set and the same folded state.
+**Tested today:** the desktop prototype; live peer-to-peer sync tested across three of the steward's own computers; and a signed-event file bundle carried between computers, after which both had the same event set and the same folded state.
 
 **In principle, planned:** wider deployment, including large meshes with many peers, phones as peers, bridges to other chat tools, permission cards in the interface and broader vendor coverage.

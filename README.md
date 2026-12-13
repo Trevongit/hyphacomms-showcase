@@ -6,7 +6,7 @@
 >
 > **Public showcase, private source:** This repository presents the public landing page, architecture notes, verified benchmarks, and isolated demo captures. The working HyphaComms implementation lives in a private repository.
 >
-> **Repository statistics (28 Nov – 14 Dec 2026):** **114** merged pull requests · **120** commits on `main` (`eb394af` / `v0.5.0` baseline) · **40** test files.
+> **Repository statistics (28 Nov – 14 Dec 2026):** **114** merged pull requests · **120** commits on `origin/main` (`eb394af` / `v0.5.0` baseline) · **40** test files.
 
 ## What evolved since Edition 1
 
@@ -34,7 +34,7 @@ Every capture below comes from a fresh, isolated loopback-only demo node with 10
 </tr>
 <tr>
 <td width="50%"><img src="screenshots/03-room-library.png" alt="Room Library showing local storage status, offline availability, and pin/download controls"><br><sub><b>3. Room Library &amp; selective possession.</b> Shared documents with local storage footprint, <i>Available offline</i> status, and pin/download controls.</sub></td>
-<td width="50%"><img src="screenshots/04-health-versioning.png" alt="Developer controls and Node Health showing green status, v0.5.0, module states, and seats"><br><sub><b>4. Health, versioning &amp; seats.</b> Read-only runtime view showing <code>v0.5.0</code> core status, active opt-in modules, and local seats.</sub></td>
+<td width="50%"><img src="screenshots/04-health-versioning.png" alt="Experiments panel showing opt-in module versions and states alongside the local seat roster"><br><sub><b>4. Experiments, versioning &amp; seats.</b> Per-node opt-in module controls showing module versions and states alongside the local room roster.</sub></td>
 </tr>
 </table>
 
@@ -68,8 +68,8 @@ Measured with `python3 tests/app/library_hardening.py --full-1g` between two sep
 
 Grok Build and Grok coordination have been central to this development, working alongside Codex, Gemini, and independent reviewer seats under human stewardship:
 
-- **114** merged PRs (28 Nov – 14 Dec 2026), **120** commits on `main`, **40** test files.
-- **Note on attribution:** All PRs are opened under Trev's GitHub account, so GitHub metadata alone cannot attribute individual PRs to a particular AI seat.
+- **114** merged PRs (28 Nov – 14 Dec 2026), **120** commits on `origin/main`, **40** test files.
+- **Note on attribution:** All PRs are opened under the project steward's GitHub account, so GitHub metadata alone cannot attribute individual PRs to a particular AI seat.
 
 ## License
 

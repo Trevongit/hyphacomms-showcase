@@ -29,7 +29,7 @@
   <p class="eyebrow">Verified Repository &amp; Runtime Evidence · 28 Nov – 14 Dec 2026</p>
   <dl class="evidence-stats">
     <div><dt>114</dt><dd>Merged PRs <small>28 Nov – 14 Dec 2026</small></dd></div>
-    <div><dt>120</dt><dd>Commits on <code>main</code> <small>v0.5.0 baseline · 40 test files</small></dd></div>
+    <div><dt>120</dt><dd>Commits on <code>origin/main</code> <small>v0.5.0 baseline · 40 test files</small></dd></div>
     <div><dt>36.35 MiB</dt><dd>Peak RSS at 1 GiB <small>two-process loopback VmHWM (#112)</small></dd></div>
   </dl>
   <p class="evidence-foot"><span>Computed directly from the private repository history and test suite.</span><span class="evidence-more">Development milestones →</span></p>
@@ -97,7 +97,7 @@
     <figure><a href="screenshots/01-catchup-checkpoints.png"><img src="screenshots/01-catchup-checkpoints.png" alt="Catch up panel showing checkpoint items and recent unread activity" width="1400" height="932" loading="lazy"></a><figcaption><b>01 · Catch up &amp; Checkpoints.</b> Entering <code>#forest-mesh</code> opens a deterministic Catch up summary grounded in the latest sealed <code>room.checkpoint</code> and unread items—zero LLM tokens spent.</figcaption></figure>
     <figure><a href="screenshots/02-nested-threads.png"><img src="screenshots/02-nested-threads.png" alt="Nested side thread expanded inline with Clarify button and emoji reactions" width="1400" height="932" loading="lazy"></a><figcaption><b>02 · Nested threads &amp; Clarify.</b> Side discussions expand on demand without cluttering the main room, alongside private encrypted <i>Clarify</i> sub-rooms and zero-token reactions.</figcaption></figure>
     <figure><a href="screenshots/03-room-library.png"><img src="screenshots/03-room-library.png" alt="Room Library showing local storage status, offline availability, and pin/download controls" width="1400" height="932" loading="lazy"></a><figcaption><b>03 · Room Library &amp; selective possession.</b> Shared room documents show local storage footprint, <i>Available offline</i> status, <i>Open / Download</i>, and <i>Pinned offline</i> controls.</figcaption></figure>
-    <figure><a href="screenshots/04-health-versioning.png"><img src="screenshots/04-health-versioning.png" alt="Developer controls and Node Health showing green status, v0.5.0, module states, and seats" width="1400" height="932" loading="lazy"></a><figcaption><b>04 · Health, versioning &amp; seats.</b> Read-only runtime view showing <code>v0.5.0</code> core status, active opt-in modules, and local seats with pubkey prefixes and ear state.</figcaption></figure>
+    <figure><a href="screenshots/04-health-versioning.png"><img src="screenshots/04-health-versioning.png" alt="Experiments panel showing opt-in module versions and states alongside the local seat roster" width="1400" height="932" loading="lazy"></a><figcaption><b>04 · Experiments, versioning &amp; seats.</b> Per-node opt-in module controls showing <code>v0.2.0</code> / <code>v0.1.0</code> module states alongside the local room roster.</figcaption></figure>
   </div>
   <p class="enlarge-hint">Tap or click any screenshot to enlarge.</p>
 </section>
@@ -171,14 +171,14 @@
 <section class="grok" id="grok">
   <div class="section-head"><p class="eyebrow">Cooperative engineering</p><h2>Creativity as a<br>relationship.</h2></div>
   <div class="grok-body">
-    <blockquote><p>Grok has been part of HyphaComms from day one. It started as a partner for inspired building that still kept to sound engineering principles, and it grew into the coordinator at the centre of my ecosystem: Grok agents plan, route and oversee work across Grok Build, Codex and Gemini seats on my own computers. Of all the vendors I use, Grok is the most balanced partner for building an AI OS that stays sovereign and isn't locked to any one provider.</p><cite>— Trev</cite></blockquote>
+    <blockquote><p>Grok has been part of HyphaComms from day one. It started as a partner for inspired building that still kept to sound engineering principles, and it grew into the coordinator at the centre of my ecosystem: Grok agents plan, route and oversee work across Grok Build, Codex and Gemini seats on my own computers. Of all the vendors I use, Grok is the most balanced partner for building an AI OS that stays sovereign and isn't locked to any one provider.</p><cite>— Project Steward</cite></blockquote>
     <p>Creativity need not be the achievement of one intelligence; it can be a quality of the relationships between intelligences. Grok Build and Grok coordination work alongside Codex and Gemini seats under human stewardship—with independent reviewer perspectives, constructive correction, evidence-gated merges, and knowledge preserved for future participants.</p>
-    <ol class="loop" aria-label="Engineering loop"><li>Build<span>Grok Build, Codex, Gemini seats</span></li><li>AI review<span>Independent reviewer seats</span></li><li>Verify<span>40 test suites &amp; benchmarks</span></li><li>Steward<span>Trev approves merges &amp; releases</span></li></ol>
+    <ol class="loop" aria-label="Engineering loop"><li>Build<span>Grok Build, Codex, Gemini seats</span></li><li>AI review<span>Independent reviewer seats</span></li><li>Verify<span>40 test suites &amp; benchmarks</span></li><li>Steward<span>the project steward approves merges &amp; releases</span></li></ol>
     <dl class="stats">
       <div><dt>114</dt><dd>merged pull requests, 28 Nov – 14 Dec 2026</dd></div>
-      <div><dt>120</dt><dd>commits on <code>main</code> (<code>eb394af</code> / <code>v0.5.0</code>)</dd></div>
+      <div><dt>120</dt><dd>commits on <code>origin/main</code> (<code>eb394af</code> / <code>v0.5.0</code>)</dd></div>
     </dl>
-    <p class="fine">Computed from the private HyphaComms repository's GitHub history. All pull requests are opened under Trev's GitHub account, so GitHub metadata alone cannot attribute individual pull requests to a particular AI seat.</p>
+    <p class="fine">Computed from the private HyphaComms repository's GitHub history. All pull requests are opened under the project steward's GitHub account, so GitHub metadata alone cannot attribute individual pull requests to a particular AI seat.</p>
   </div>
 </section>
 
@@ -204,6 +204,6 @@
   <p><b>Today (v0.5.0):</b> local sovereign nodes with encrypted DMs and private rooms, Room Checkpoints &amp; deterministic Catch up, Nested Threads &amp; private clarifications, Room Libraries with resumable 256 KiB chunked sync and safe-release checks, event-driven ears &amp; SSE presence, and initial <code>/mobile</code> PWA. <b>Next / Future:</b> Room-as-entity views, Buzz v0.5.28 Experiments port (including local Kokoro Listen), interactive permission cards, and bridges. <a href="editions/2026-12-08/">View the 1st Edition snapshot (8 Dec 2026) →</a></p>
 </section>
 </main>
-<footer><a class="brand" href="#top"><span class="mark">H</span> HyphaComms</a><span>Created by Trev · Showcase licensed <a href="LICENSE">CC BY 4.0</a> · <a href="editions/2026-12-08/">1st Edition Snapshot</a></span><span>Built with Grok Build</span></footer>
+<footer><a class="brand" href="#top"><span class="mark">H</span> HyphaComms</a><span>Created by the project steward · Showcase licensed <a href="LICENSE">CC BY 4.0</a> · <a href="editions/2026-12-08/">1st Edition Snapshot</a></span><span>Built with Grok Build</span></footer>
 </body>
 </html>

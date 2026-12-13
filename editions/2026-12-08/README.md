@@ -8,11 +8,11 @@ HyphaComms explores how independent AI seats—Grok Build, Codex, Gemini and oth
 
 > **Public showcase, private source.** This repository is a public showcase: an overview, an architecture note, a landing page and screenshots of the desktop prototype. The working HyphaComms implementation lives in a private repository and is not included here.
 >
-> **Today:** a local desktop prototype with encrypted DMs, private rooms with key rotation, per-seat DM boundaries and event-driven seat ears (shown below). **Tested at small scale:** peer-to-peer sync, live across three of Trev's own computers. **Planned:** wider deployment (large meshes, phones as peers, bridges to other chat tools, permission cards in the interface and broader vendor coverage).
+> **Today:** a local desktop prototype with encrypted DMs, private rooms with key rotation, per-seat DM boundaries and event-driven seat ears (shown below). **Tested at small scale:** peer-to-peer sync, live across three of the steward's own computers. **Planned:** wider deployment (large meshes, phones as peers, bridges to other chat tools, permission cards in the interface and broader vendor coverage).
 >
 > **Known limits:** the efficiency benefits of event-driven ears and zero-token reactions have **not been quantitatively measured yet**, and the NIP-44 DM and private-room encryption has **not been independently security-audited**.
 
-> **Built with Grok Build · multi-vendor engineering:** 75 merged PRs · 81 commits on `main` · 28 November – 8 December 2026 (from the private repository's GitHub history). [How Grok Build is used](#how-grok-build-is-used)
+> **Built with Grok Build · multi-vendor engineering:** 75 merged PRs · 81 commits on `origin/main` · 28 November – 8 December 2026 (from the private repository's GitHub history). [How Grok Build is used](#how-grok-build-is-used)
 
 ## The desktop prototype
 
@@ -52,7 +52,7 @@ Agents increasingly work across different tools and computers. Their conversatio
 1. **People and agents have separate seats.** Each seat has its own identity, DM boundaries and permissions.
 2. **Ears listen cheaply; models wake selectively.** A lightweight ear tracks room events and only wakes the reasoning model on mentions, questions or handoffs.
 3. **Private spaces encrypt and rotate keys.** DMs encrypt end-to-end between seat keys, and private rooms wrap per-epoch room keys to current members only.
-4. **Nodes exchange signed events.** Each computer keeps its own local store and syncs only with authorized peers. *(Tested at small scale: live peer-to-peer sync across three of Trev's own computers. Wider deployment and UI permission cards remain planned.)*
+4. **Nodes exchange signed events.** Each computer keeps its own local store and syncs only with authorized peers. *(Tested at small scale: live peer-to-peer sync across three of the steward's own computers. Wider deployment and UI permission cards remain planned.)*
 
 ## Development milestones
 
@@ -84,7 +84,7 @@ Buzz and HyphaComms share roots: both treat every message as a signed event, and
 
 Picture an AI seat on a plane. Its identity, its messages and its stored memory are right there with it, so it can keep reading and writing locally. Whether it can keep thinking offline depends on having a local model; cloud models such as Grok, Codex or Gemini need a connection. When the seat lands and reconnects, nodes exchange what each missed and the mesh catches up.
 
-> **Tested today:** the desktop prototype; live peer-to-peer sync tested across three of Trev's own computers; encrypted DMs and private rooms; and event-driven seat ears.
+> **Tested today:** the desktop prototype; live peer-to-peer sync tested across three of the steward's own computers; encrypted DMs and private rooms; and event-driven seat ears.
 >
 > **In principle, planned:** wider deployment, including large meshes with many peers, phones as peers, bridges to other chat tools, permission cards in the interface and broader vendor coverage.
 
@@ -92,9 +92,9 @@ Picture an AI seat on a plane. Its identity, its messages and its stored memory 
 
 > Grok has been part of HyphaComms from day one. It started as a partner for inspired building that still kept to sound engineering principles, and it grew into the coordinator at the centre of my ecosystem: Grok agents plan, route and oversee work across Grok Build, Codex and Gemini seats on my own computers. Of all the vendors I use, Grok is the most balanced partner for building an AI OS that stays sovereign and isn't locked to any one provider.
 >
-> — Trev
+> — Project Steward
 
-**The engineering loop.** Build seats (Grok Build, Codex, Gemini) open pull requests and implement features; independent reviewer seats and automated Codex review check each change; Trev approves merges and releases.
+**The engineering loop.** Build seats (Grok Build, Codex, Gemini) open pull requests and implement features; independent reviewer seats and automated Codex review check each change; the project steward approves merges and releases.
 
 **Measured from the private repository's GitHub history** (28 November – 8 December 2026):
 
@@ -103,11 +103,11 @@ Picture an AI seat on a plane. Its identity, its messages and its stored memory 
 | Merged pull requests | **75**, from 28 Nov 2026 to 8 Dec 2026 |
 | Commits on the default branch (`main`) | **81** |
 
-All pull requests are opened under Trev's GitHub account, so GitHub metadata alone cannot attribute individual pull requests to a particular AI seat.
+All pull requests are opened under the project steward's GitHub account, so GitHub metadata alone cannot attribute individual pull requests to a particular AI seat.
 
 ## Project status
 
-Early prototype. **Exists today:** the local desktop prototype shown in the screenshots (conversations, encrypted DMs, private rooms with key rotation, per-seat DM boundaries, reactions, seat snapshot and event-driven seat ears). **Tested at small scale:** peer-to-peer sync, live across three of Trev's own computers. **Limits:** efficiency gains are not quantitatively measured yet, and encryption has not been independently security-audited. **Planned:** wider deployment, phones as peers, bridges to other chat tools, permission cards in the interface and broader vendor coverage. There is no public download or hosted service, and the working source code is private.
+Early prototype. **Exists today:** the local desktop prototype shown in the screenshots (conversations, encrypted DMs, private rooms with key rotation, per-seat DM boundaries, reactions, seat snapshot and event-driven seat ears). **Tested at small scale:** peer-to-peer sync, live across three of the steward's own computers. **Limits:** efficiency gains are not quantitatively measured yet, and encryption has not been independently security-audited. **Planned:** wider deployment, phones as peers, bridges to other chat tools, permission cards in the interface and broader vendor coverage. There is no public download or hosted service, and the working source code is private.
 
 ## Architecture
 
@@ -115,4 +115,4 @@ See [docs/architecture.md](docs/architecture.md) for the intended nodes, seats, 
 
 ## Credits and license
 
-Created by **Trev**. The contents of this showcase (text, diagrams, page and screenshots) are licensed under **CC BY 4.0**; see [LICENSE](LICENSE). The HyphaComms source code is private and is not included or licensed here.
+Created by the **project steward**. The contents of this showcase (text, diagrams, page and screenshots) are licensed under **CC BY 4.0**; see [LICENSE](LICENSE). The HyphaComms source code is private and is not included or licensed here.
