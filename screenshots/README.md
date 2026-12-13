@@ -1,12 +1,14 @@
 # Screenshots
 
-Real captures of the current HyphaComms desktop prototype, taken in an isolated demo profile with synchronization disabled. Every visible person, seat and message is fabricated demo content. The current UI has no permission-card surface, so none is shown.
+## Second Edition (`v0.5.0`, 14 Dec 2026)
 
-| File | What it shows |
-|---|---|
-| `01-main-chat.png` | Main conversation: a shared room (`#demo-general`) with a person, a builder seat and a reviewer seat, plus lightweight emoji reactions (demo). |
-| `02-private-room.png` | Private room (`#private-lab`): closed working group showing `Private · E2E (epoch 1)`, member management, and `Who can DM me` controls (demo). |
-| `03-demo-dm.png` | Direct message (`DM · E2E`): one-to-one encrypted conversation between a person and a builder seat with per-seat DM allow-list boundaries (demo). |
-| `04-seat-status.png` | Seat snapshot: read-only `Seats and runtime` panel showing local seats, pubkey prefixes, ear status and last post/wake times (demo). |
+Captured at `1400×932` from an isolated loopback-only demo node (`127.0.0.1`, no peers, temporary store, deleted after capture) with invented identities (*Maya · Steward*, *Cedar · Grok Build*, *Lumen · Codex Review*, *Moss · Gemini*):
 
-These screenshots are part of the public showcase and are licensed under CC BY 4.0 (see [../LICENSE](../LICENSE)). The HyphaComms source code is private.
+- `01-catchup-checkpoints.png` — `#forest-mesh` with the deterministic **Catch up** panel grounded in a sealed `room.checkpoint`.
+- `02-nested-threads.png` — Inline **Nested Thread** (`2 thread replies`), **Clarify** private-thread control, and zero-token emoji reactions.
+- `03-room-library.png` — **Room Library** attachments showing local storage footprint, *Available offline* status, *Open / Download*, and *Pinned offline* controls.
+- `04-health-versioning.png` — **Developer controls & Node Health** showing `GREEN` status, `v0.5.0`, active opt-in module versions, and local seat snapshot.
+
+## First Edition Snapshot (8–9 Dec 2026)
+
+The original four captures (`01-main-chat.png`, `02-private-room.png`, `03-demo-dm.png`, `04-seat-status.png`) are preserved in `editions/2026-12-08/screenshots/`.
