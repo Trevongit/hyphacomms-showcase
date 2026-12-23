@@ -430,13 +430,17 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
             time.sleep(0.3)
             _capture(cdp, out_dir / "06-writing-intelligence.png")
 
-            # (d) Experiments drawer + Pocket Listen (Kokoro)
+            # (d) Settings modal -> Experiments drawer + Pocket Listen (Kokoro)
             cdp.call(
                 "Runtime.evaluate",
                 {
                     "expression": """
                     (() => {
-                      const sum = Array.from(document.querySelectorAll('summary, button')).find(b => /Experiments/i.test(b.textContent || ''));
+                      const dlg = document.querySelector('#settings-modal');
+                      if (dlg && !dlg.open && typeof dlg.showModal === 'function') dlg.showModal();
+                      const expNav = Array.from(document.querySelectorAll('#settings-modal button')).find(b => /Experimental Features/i.test(b.textContent || ''));
+                      if (expNav) expNav.click();
+                      const sum = Array.from(document.querySelectorAll('#settings-modal summary')).find(b => /Experiments/i.test(b.textContent || ''));
                       if (sum) {
                         const det = sum.closest('details');
                         if (det) det.open = true;
@@ -448,8 +452,8 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
             )
             _wait_js(
                 cdp,
-                "(document.body.textContent || '').includes('Pocket Listen (Kokoro TTS)')",
-                desc="Experiments drawer with Pocket Listen",
+                "Boolean(document.querySelector('#settings-modal')?.open) && (document.querySelector('#settings-modal')?.textContent || '').includes('Pocket Listen (Kokoro TTS)')",
+                desc="Experiments drawer with Pocket Listen inside Settings modal",
             )
             time.sleep(0.3)
             _capture(cdp, out_dir / "08-experiments-listen.png")
