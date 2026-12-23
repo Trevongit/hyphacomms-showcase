@@ -64,6 +64,17 @@ def _capture(cdp, out_path: Path) -> None:
     _strip_png_meta(out_path)
 
 
+def _wait_js(cdp, expr: str, *, desc: str, timeout: float = 10.0) -> object:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        res = cdp.call("Runtime.evaluate", {"expression": expr, "returnByValue": True})
+        val = (res.get("result") or {}).get("value")
+        if val:
+            return val
+        time.sleep(0.2)
+    raise RuntimeError(f"Timed out waiting for: {desc}")
+
+
 def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
     sys.path.insert(0, str(repo_dir))
     from app.demo import start  # noqa: E402
@@ -209,35 +220,46 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
             page_target = next(t for t in targets if t.get("type") == "page")
             cdp = CdpClient(page_target["webSocketDebuggerUrl"])
 
-            # (a) Active desktop room with expanded thread + presentation mode + entity popover
+            # (a) Active desktop room with expanded thread + reactions
             cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 800, "deviceScaleFactor": 1, "mobile": False})
-            time.sleep(1.5)
+            _wait_js(
+                cdp,
+                "Array.from(document.querySelectorAll('#channels-section li, #channels-section button')).some(el => (el.textContent || '').includes('forest-mesh'))",
+                desc="forest-mesh room in sidebar",
+            )
             cdp.call(
                 "Runtime.evaluate",
                 {
                     "expression": """
                     (() => {
-                      const rooms = Array.from(document.querySelectorAll('#rooms li'));
-                      const target = rooms.find(el => el.textContent.includes('forest-mesh'));
+                      const target = Array.from(document.querySelectorAll('#channels-section li, #channels-section button')).find(el => (el.textContent || '').includes('forest-mesh'));
                       if (target) target.click();
                     })();
                     """
                 },
             )
-            time.sleep(0.6)
+            _wait_js(
+                cdp,
+                "(document.querySelector('#room-name, h1, .room-head, main')?.textContent || '').includes('forest-mesh') && Array.from(document.querySelectorAll('#posts button')).some(b => /2 thread/i.test(b.textContent || ''))",
+                desc="forest-mesh active with 2 thread replies button",
+            )
             cdp.call(
                 "Runtime.evaluate",
                 {
                     "expression": """
                     (() => {
-                      const btns = Array.from(document.querySelectorAll('#posts button'));
-                      const tbtn = btns.find(b => /2 thread/i.test(b.textContent || ''));
+                      const tbtn = Array.from(document.querySelectorAll('#posts button')).find(b => /2 thread/i.test(b.textContent || ''));
                       if (tbtn) tbtn.click();
                     })();
                     """
                 },
             )
-            time.sleep(0.6)
+            _wait_js(
+                cdp,
+                "(document.querySelector('#posts')?.textContent || '').includes('Side thread keeps verification notes tidy')",
+                desc="expanded side thread replies",
+            )
+            time.sleep(0.3)
             _capture(cdp, out_dir / "05-active-thread-desktop.png")
 
             # (b) Writing Intelligence inline correction / sentence repair in action
@@ -246,43 +268,53 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
                 {
                     "expression": """
                     (() => {
-                      document.body.click();
                       localStorage.setItem('hc.writing', JSON.stringify({enabled:true, word:true, sentence:true, ghost:true, timing:'pause', pauseMs:400}));
                       location.reload();
                     })();
                     """
                 },
             )
-            time.sleep(1.5)
+            time.sleep(0.8)
+            _wait_js(
+                cdp,
+                "Array.from(document.querySelectorAll('#channels-section li, #channels-section button')).some(el => (el.textContent || '').includes('forest-mesh'))",
+                desc="forest-mesh room after reload",
+            )
             cdp.call(
                 "Runtime.evaluate",
                 {
                     "expression": """
                     (() => {
-                      const rooms = Array.from(document.querySelectorAll('#rooms li'));
-                      const target = rooms.find(el => el.textContent.includes('forest-mesh'));
+                      const target = Array.from(document.querySelectorAll('#channels-section li, #channels-section button')).find(el => (el.textContent || '').includes('forest-mesh'));
                       if (target) target.click();
                     })();
                     """
                 },
             )
-            time.sleep(0.5)
+            _wait_js(
+                cdp,
+                "(() => { const ta = document.querySelector('#composer textarea[name=\"content\"]'); const form = document.querySelector('#composer'); return Boolean(ta && form && !form.hidden); })()",
+                desc="visible composer textarea in forest-mesh",
+            )
             cdp.call(
                 "Runtime.evaluate",
                 {
                     "expression": """
                     (() => {
                       const ta = document.querySelector('#composer textarea[name="content"]');
-                      if (ta) {
-                        ta.focus();
-                        ta.value = 'Teh sovereign node syncs cleanly witout a central relay.';
-                        ta.dispatchEvent(new Event('input', { bubbles: true }));
-                      }
+                      ta.focus();
+                      ta.value = 'Teh sovereign node syncs cleanly witout a central relay.';
+                      ta.dispatchEvent(new Event('input', { bubbles: true }));
                     })();
                     """
                 },
             )
-            time.sleep(0.8)
+            _wait_js(
+                cdp,
+                "(document.querySelector('#composer')?.textContent || '').includes('Spelling 2')",
+                desc="Writing Intelligence Spelling 2 pill",
+            )
+            time.sleep(0.3)
             _capture(cdp, out_dir / "06-writing-intelligence.png")
 
             # (d) Experiments drawer + Pocket Listen (Kokoro)
@@ -301,7 +333,12 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
                     """
                 },
             )
-            time.sleep(0.6)
+            _wait_js(
+                cdp,
+                "(document.body.textContent || '').includes('Pocket Listen (Kokoro TTS)')",
+                desc="Experiments drawer with Pocket Listen",
+            )
+            time.sleep(0.3)
             _capture(cdp, out_dir / "08-experiments-listen.png")
 
             # (c) Populated mobile Activity Inbox
@@ -312,19 +349,24 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
                     "expression": f"localStorage.setItem('hypha_mobile_token', {json.dumps(mob_token)}); location.href = '/mobile';"
                 },
             )
-            time.sleep(1.8)
+            time.sleep(0.8)
+            _wait_js(
+                cdp,
+                "Boolean(document.querySelector('.tab-btn[data-tab=\"inbox\"]'))",
+                desc="mobile inbox tab button",
+            )
             cdp.call(
                 "Runtime.evaluate",
                 {
-                    "expression": """
-                    (() => {
-                      const inboxBtn = document.querySelector('.tab-btn[data-tab="inbox"]');
-                      if (inboxBtn) inboxBtn.click();
-                    })();
-                    """
+                    "expression": "document.querySelector('.tab-btn[data-tab=\"inbox\"]').click();"
                 },
             )
-            time.sleep(0.6)
+            _wait_js(
+                cdp,
+                "(document.body.textContent || '').includes('Desktop and mobile captures are ready for inspection')",
+                desc="populated mobile Activity Inbox",
+            )
+            time.sleep(0.3)
             _capture(cdp, out_dir / "07-mobile-inbox.png")
             cdp.sock.close()
         finally:
