@@ -1,44 +1,32 @@
 # Architecture: sovereign stores, additive views, and metabolic quiet
 
-This note distinguishes **implemented** system layers (`v0.5.0` / `eb394af`) from **conceptual** future capabilities.
+This note distinguishes **implemented** capabilities (`main` · `019227a` / `v0.5.0`) from **roadmap / design-only** work.
 
-## Implemented architecture (`v0.5.0`)
+## Implemented today (`019227a`)
 
-Each node owns a local SQLite store of BIP-340 signed events and runs a deterministic `fold()` reducer. Opt-in modules (`Experiments`) add views over that store without mutating or deleting raw events, and without breaking sync with nodes that keep a module off.
+Each node owns a local SQLite store of BIP-340 signed events (`50010`–`50018`) and runs a deterministic `fold()` reducer. Every node operates standalone offline and syncs signed events peer-to-peer when connected, forming a colonial mesh with no central server bottleneck.
 
 ```mermaid
 flowchart LR
-  subgraph Node["Local Node (loopback UI by default)"]
-    S["SQLite Event Store<br/>(immutable signed events)"] --> F["Deterministic fold()"]
-    F --> Core["Core Workspace<br/>Rooms · NIP-44 DMs/Private · Search"]
-    F --> Exp["Opt-In Experiments (sync-isolated)<br/>Checkpoints · Nested Threads · Libraries · References"]
-    S <--> Ears["Event-Driven Ears & SSE Presence<br/>(no 2s polling)"]
+  subgraph Node["Local Node (standalone local-first)"]
+    S["SQLite Event Store<br/>(signed events 50010–50018)"] --> F["Deterministic fold()"]
+    F --> Core["Core Workspace<br/>Rooms · Admission · NIP-44 DMs/Private · Search"]
+    F --> Exp["Opt-In Modules (sync-isolated)<br/>Checkpoints · Threads · Libraries · References"]
+    S <--> Ears["Event-Driven Wakes & SSE Presence<br/>(no polling)"]
   end
-  Node <-->|"Authorized P2P Sync<br/>(256 KiB chunks + Merkle verify)"| Peer["Authorized Peer Node"]
-  Node -.->|"Loopback pairing +<br/>Negentropy catch-up"| Phone["/mobile PWA (initial slice)"]
+  Node <-->|"Authorized P2P Mesh Sync<br/>(signed events + 256 KiB chunks)"| Peer["Peer Node"]
+  Node -.->|"Loopback / LAN pairing +<br/>/mobile PWA"| Phone["mobile-client"]
 ```
 
 ### Core invariants
 
-- **Room integrity:** Events are immutable and grow-only. Checkpoints, threads, and room libraries are additive views.
-- **Sync isolation:** Toggling an Experiment off never alters `EventStore` storage, `fold()`, or peer sync.
-- **Metabolic Quiet:** Inactive rooms, seats, and disabled modules cost near-zero CPU and zero AI tokens; presence and ears are event-driven.
-- **Loopback-by-default UI:** Node UI binds loopback by default; no unapproved public listeners.
+- **Room integrity:** Events are immutable and grow-only. Checkpoints, threads, room libraries, and join requests (`50018`) are additive views.
+- **Admission & privacy boundaries:** Open rooms support `guest=member` open-join and signed `join_request` approval/denial (`#171`); private rooms are isolated from non-members across API, search, and SSE.
+- **Metabolic Quiet:** Event-driven wake listeners replace polling; zero-token watchers track approved PRs; stripped `/api/view` payloads and ETag/`304` coalescing keep idle/active redraws light.
 
-## Conceptual future direction (not yet shipped)
+## Roadmap / In Development (not yet operational)
 
-The diagram below illustrates **planned** capabilities—specifically interactive UI permission cards and broader multi-node agent routing—and is kept separate from the implemented architecture above.
-
-```mermaid
-flowchart LR
-  P["Human Steward"] -->|approves scoped request| PC["Permission Card (Concept)"]
-  PC -->|grants bounded action| S1["Grok Build Seat"]
-  PC -->|grants bounded action| S2["Codex / Gemini Seat"]
-  S1 --> N1["Node A"]
-  S2 --> N2["Node B"]
-  N1 <-->|"Authorized Peer Sync"| N2
-```
-
-- **Room-as-Entity (`Future / Next`):** Per-room living roadmaps and operational summaries consolidated from `room.checkpoint` events.
-- **Permission Cards (`Future / Concept`):** Interactive scoped approval cards in the UI.
-- **Bridges (`Future / Concept`):** Read/write bridges to Slack and Buzz rooms.
+- **Two-layer transport (`#137`, `#138`, `#140`, `#141` groundwork merged):** Private two-way LAN mesh as primary glue, plus Cloudflare tunnels/mesh as the open second transport. Live external Cloudflare federation is **not operational yet**.
+- **Mobile polish (`#172`):** Activity timestamps, optimistic send, and sender labels are **in review**.
+- **Remote seat switching & unified single-ear node:** Planned next architecture increment.
+- **Revocable delegated identity (`identity.delegate`, `#161`):** **Design-only** (`docs/design/IDENTITY-DELEGATION.md`); no protocol or `fold()` changes implemented yet.

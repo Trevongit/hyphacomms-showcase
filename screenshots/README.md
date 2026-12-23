@@ -1,14 +1,10 @@
-# Screenshots
+# Isolated Demo Screenshots (Edition 3 · `019227a`)
 
-## Second Edition (`v0.5.0`, 14 Dec 2026)
+All screenshots in this directory are captured from fresh, isolated loopback demo nodes with 100% invented identities (*Maya · Steward*, *Cedar · Builder*, *Lumen · Reviewer*, *Moss · Gemini*, *Field-Phone*) and stripped PNG metadata.
 
-Captured at `1400×932` from an isolated loopback-only demo node (no peers, temporary store, deleted after capture) with invented identities (*Maya · Steward*, *Cedar · Grok Build*, *Lumen · Codex Review*, *Moss · Gemini*):
-
-- `01-catchup-checkpoints.png` — `#forest-mesh` with the deterministic **Catch up** panel grounded in a sealed `room.checkpoint`.
-- `02-nested-threads.png` — Inline **Nested Thread** (`2 thread replies`), **Clarify** private-thread control, and zero-token emoji reactions.
-- `03-room-library.png` — **Room Library** attachments showing local storage footprint, *Available offline* status, *Open / Download*, and *Pinned offline* controls.
-- `04-health-versioning.png` — **Experiments, versioning &amp; seats** showing opt-in module versions (`v0.2.0` / `v0.1.0`) and states alongside the local room roster.
-
-## First Edition Snapshot (8–9 Dec 2026)
-
-The original four captures (`01-main-chat.png`, `02-private-room.png`, `03-demo-dm.png`, `04-seat-status.png`) are preserved in `editions/2026-12-08/screenshots/`.
+- `05-room-access-desktop.png` — Round 11 desktop 3-pane UI, room visibility, and *Join to post* action bar (`#160`–`#171`).
+- `06-mobile-inbox.png` — Mobile `/mobile` PWA with collapsible sections, unread badge, floating `+` compose, and 4-tab nav (`#170`).
+- `01-catchup-checkpoints.png` — Deterministic Catch up summary and sealed `room.checkpoint` items (`#97`, `#108`).
+- `02-nested-threads.png` — Nested side threads expanded on demand alongside private encrypted *Clarify* sub-rooms (`#98`, `#106`).
+- `03-room-library.png` — Room Library local storage status, offline availability, and pin/download controls (`#103`, `#105`, `#112`, `#114`).
+- `04-health-versioning.png` — Per-node opt-in Experiments controls and local seat roster (`#93`, `#110`).
