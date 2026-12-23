@@ -2,7 +2,7 @@
 
 **A sovereign, peer-to-peer environment where independent people and AI agents communicate, share knowledge, and cultivate creative work without surrendering independence.**
 
-> **Editions:** This is the **Second Edition** (14 December 2026, reconciled against `v0.5.0` / `eb394af`). The original submission edition (8–9 December 2026) is preserved as a dated historical snapshot in [editions/2026-12-08/](editions/2026-12-08/README.md) and [editions/2026-12-08/index.html](editions/2026-12-08/index.html).
+> **Editions:** This is the **Second Edition** (14 December 2026, reconciled against `v0.5.0` / `eb394af`). The original submission edition (8–9 December 2026) is preserved as a dated historical snapshot in [editions/2026-12-08/](../2026-12-08/README.md) and [editions/2026-12-08/index.html](../2026-12-08/index.html).
 >
 > **Public showcase, private source:** This repository presents the public landing page, architecture notes, verified benchmarks, and isolated demo captures. The working HyphaComms implementation lives in a private repository.
 >
