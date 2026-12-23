@@ -1,32 +1,41 @@
-# Architecture: sovereign stores, additive views, and metabolic quiet
+# Architecture: modular core, carrier-agnostic pathways, and metabolic quiet
 
 This note distinguishes **implemented** capabilities (`main` · `019227a` / `v0.5.0`) from **roadmap / design-only** work.
 
-## Implemented today (`019227a`)
+## Modular Core (`019227a`)
 
-Each node owns a local SQLite store of BIP-340 signed events (`50010`–`50018`) and runs a deterministic `fold()` reducer. Every node operates standalone offline and syncs signed events peer-to-peer when connected, forming a colonial mesh with no central server bottleneck.
+Each node owns a local SQLite store of BIP-340 signed events (`50010`–`50018`) and runs a deterministic `fold()` reducer. Optional capabilities in `app/experiments.py` (`EXPERIMENTS_VERSION = 1`) are off by default, independently switchable per node, and sync-isolated (in-repo modules today, not yet separate third-party plugins). Browser-local Writing Intelligence (`app/writing.js`) runs independently in the browser without altering the node registry or protocol.
 
 ```mermaid
-flowchart LR
-  subgraph Node["Local Node (standalone local-first)"]
-    S["SQLite Event Store<br/>(signed events 50010–50018)"] --> F["Deterministic fold()"]
-    F --> Core["Core Workspace<br/>Rooms · Admission · NIP-44 DMs/Private · Search"]
-    F --> Exp["Opt-In Modules (sync-isolated)<br/>Checkpoints · Threads · Libraries · References"]
-    S <--> Ears["Event-Driven Wakes & SSE Presence<br/>(no polling)"]
+flowchart TB
+  subgraph Core["HyphaComms Core (Always On)"]
+    ID["Identity (BIP-340 keys)"] --> EV["Events (50010–50018) & Deterministic fold()"]
+    EV --> PERM["Permissions & Room Boundaries (open-join, join_request, NIP-44)"]
+    EV --> STORE["SQLite Event Store"]
+    STORE <--> SYNC["Carrier-Agnostic Sync"]
   end
-  Node <-->|"Authorized P2P Mesh Sync<br/>(signed events + 256 KiB chunks)"| Peer["Peer Node"]
-  Node -.->|"Loopback / LAN pairing +<br/>/mobile PWA"| Phone["mobile-client"]
+  subgraph OptNode["Optional Node Modules (app/experiments.py, opt-in)"]
+    CP["room_checkpoints v0.2.0"]
+    TH["threads v0.2.0"]
+    LIB["room_libraries v0.2.0"]
+    REF["references v0.1.0"]
+    PL["pocket_listen v0.1.0 (Kokoro TTS)"]
+  end
+  subgraph OptBrowser["Browser-Local Capability"]
+    WI["Writing Intelligence (app/writing.js)"]
+  end
+  Core -.-> OptNode
+  Core -.-> OptBrowser
 ```
 
-### Core invariants
+## Carrier-Agnostic Transport (`docs/design/no-tailscale-transport.md`)
 
-- **Room integrity:** Events are immutable and grow-only. Checkpoints, threads, room libraries, and join requests (`50018`) are additive views.
-- **Admission & privacy boundaries:** Open rooms support `guest=member` open-join and signed `join_request` approval/denial (`#171`); private rooms are isolated from non-members across API, search, and SSE.
-- **Metabolic Quiet:** Event-driven wake listeners replace polling; zero-token watchers track approved PRs; stripped `/api/view` payloads and ETag/`304` coalescing keep idle/active redraws light.
+- **Implemented:** Loopback UI/sync, offline signed JSONL bundle export/import, and Tailscale private mesh.
+- **Supporting code merged / gated:** Cloudflare external federation (`#137`, `#138`, `#140`, `#141`, `#149`–`#150`); live external federation is **not operational yet**.
+- **Proposed / Research:** Native LAN mDNS + BIP-340-signed QR pairing with node-pinned TLS, outbound `wss://` ciphertext-only fallback relay, optional direct QUIC/WebRTC, and pluggable `TransportRegistry`.
 
-## Roadmap / In Development (not yet operational)
+## Disclosures & Roadmap
 
-- **Two-layer transport (`#137`, `#138`, `#140`, `#141` groundwork merged):** Private two-way LAN mesh as primary glue, plus Cloudflare tunnels/mesh as the open second transport. Live external Cloudflare federation is **not operational yet**.
-- **Mobile polish (`#172`):** Activity timestamps, optimistic send, and sender labels are **in review**.
-- **Remote seat switching & unified single-ear node:** Planned next architecture increment.
-- **Revocable delegated identity (`identity.delegate`, `#161`):** **Design-only** (`docs/design/IDENTITY-DELEGATION.md`); no protocol or `fold()` changes implemented yet.
+- **Encryption audit status:** NIP-44 DM, private-room, and attachment encryption has **not been independently security-audited**.
+- **In review:** Mobile polish (`#172`) remains open in review.
+- **Design-only:** Revocable `identity.delegate` (`#161`, `docs/design/IDENTITY-DELEGATION.md`).
