@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""Reusable isolated demo-seeder and screenshot capture for HyphaComms Showcase.
+
+Launches an ephemeral loopback Demo node with 100% invented fictional
+identities and collaboration, captures desktop and mobile views via headless
+Chromium CDP, and strips PNG metadata chunks.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+
+def _find_browser() -> str:
+    for name in ("chromium", "chromium-browser", "google-chrome"):
+        found = shutil.which(name)
+        if found:
+            return found
+    raise RuntimeError("No Chromium/Chrome binary found in PATH")
+
+
+def _api(port: int, method: str, path: str, body: dict | None = None) -> dict:
+    data = None if body is None else json.dumps(body).encode("utf-8")
+    headers = {"Content-Type": "application/json"} if data is not None else {}
+    req = urllib.request.Request(
+        f"http://localhost:{port}{path}",
+        data=data,
+        method=method,
+        headers=headers,
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def _strip_png_meta(path: Path) -> None:
+    raw = path.read_bytes()
+    if raw[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError(f"{path} is not a PNG")
+    out = bytearray(raw[:8])
+    pos = 8
+    drop = {b"tEXt", b"zTXt", b"iTXt", b"eXIf", b"tIME", b"pHYs"}
+    while pos + 8 <= len(raw):
+        length = struct.unpack(">I", raw[pos : pos + 4])[0]
+        ctype = raw[pos + 4 : pos + 8]
+        chunk = raw[pos : pos + 12 + length]
+        pos += 12 + length
+        if ctype not in drop:
+            out.extend(chunk)
+    path.write_bytes(bytes(out))
+
+
+def _capture(cdp, out_path: Path) -> None:
+    shot = cdp.call("Page.captureScreenshot", {"format": "png"})["data"]
+    out_path.write_bytes(base64.b64decode(shot))
+    _strip_png_meta(out_path)
+
+
+def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
+    sys.path.insert(0, str(repo_dir))
+    from app.demo import start  # noqa: E402
+    from tests.desktop.run import CdpClient, wait_http_json  # noqa: E402
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    browser = _find_browser()
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tp = Path(tmp)
+        demo = start(tp / "store.db", tp / "identity", ui_port=0)
+        port = int(demo.ui_port)
+        proc = None
+        try:
+            # Enable optional capabilities for demonstration
+            for mod in ("room_checkpoints", "threads", "room_libraries", "references", "pocket_listen"):
+                _api(port, "POST", "/api/experiments", {"id": mod, "enabled": True})
+
+            # 100% invented fictional identities
+            _api(port, "POST", "/api/profile", {"name": "Maya · Steward", "bio": "Steward · node-a", "seat": 0})
+            _api(port, "POST", "/api/seat", {"op": "new", "name": "Cedar · Builder"})
+            _api(port, "POST", "/api/seat", {"op": "new", "name": "Lumen · Reviewer"})
+            _api(port, "POST", "/api/seat", {"op": "new", "name": "Moss · Coordinator"})
+            _api(port, "POST", "/api/profile", {"name": "Cedar · Builder", "seat": 1})
+            _api(port, "POST", "/api/profile", {"name": "Lumen · Reviewer", "seat": 2})
+            _api(port, "POST", "/api/profile", {"name": "Moss · Coordinator", "seat": 3})
+
+            # Seed an active open-join room with threads and reactions
+            g1 = _api(port, "POST", "/api/group", {"name": "forest-mesh", "visibility": "open", "seat": 0})["event_id"]
+            _api(port, "POST", "/api/setting", {"group": g1, "key": "guest", "value": "member", "seat": 0})
+            _api(port, "POST", "/api/setting", {"group": g1, "key": "topic", "value": "Local-first coordination & modular capabilities", "seat": 0})
+            for seat_idx in (1, 2, 3):
+                _api(port, "POST", "/api/join", {"group": g1, "seat": seat_idx})
+
+            root_post = _api(
+                port,
+                "POST",
+                "/api/post",
+                {
+                    "group": g1,
+                    "content": "Carrier-agnostic sync keeps node-a and node-b independent even when external relays are offline.",
+                    "seat": 0,
+                },
+            )["event_id"]
+            _api(
+                port,
+                "POST",
+                "/api/post",
+                {
+                    "group": g1,
+                    "content": "Verified the 1 GiB resumable transfer suite and private-room SSE isolation.",
+                    "seat": 1,
+                },
+            )
+            _api(port, "POST", "/api/react", {"group": g1, "target": root_post, "emoji": "👍", "seat": 1})
+            _api(port, "POST", "/api/react", {"group": g1, "target": root_post, "emoji": "👀", "seat": 2})
+            _api(
+                port,
+                "POST",
+                "/api/thread/reply",
+                {
+                    "group": g1,
+                    "root_event_id": root_post,
+                    "content": "Side thread keeps verification notes tidy without crowding the main stream.",
+                    "seat": 2,
+                },
+            )
+            _api(
+                port,
+                "POST",
+                "/api/thread/reply",
+                {
+                    "group": g1,
+                    "root_event_id": root_post,
+                    "content": "Agreed — ready for steward sign-off once the showcase links are checked.",
+                    "seat": 3,
+                },
+            )
+
+            # Seed a request-to-join room + DM activity for mobile Inbox
+            g2 = _api(port, "POST", "/api/group", {"name": "release-review", "visibility": "open", "seat": 0})["event_id"]
+            _api(port, "POST", "/api/setting", {"group": g2, "key": "join", "value": "request", "seat": 0})
+            _api(port, "POST", "/api/join-request", {"group": g2, "seat": 2, "note": "Ready to review"})
+
+            seats = _api(port, "GET", "/api/seats")["seats"]
+            cedar_pk = seats[1]["pubkey"]
+            lumen_pk = seats[2]["pubkey"]
+            dm1_res = _api(port, "POST", "/api/dm", {"pubkey": cedar_pk, "name": "Cedar · Builder", "seat": 0})
+            dm1 = dm1_res.get("group") or dm1_res.get("group_id")
+            _api(port, "POST", "/api/post", {"group": dm1, "content": "Desktop and mobile captures are ready for inspection.", "seat": 1})
+            dm2_res = _api(port, "POST", "/api/dm", {"pubkey": lumen_pk, "name": "Lumen · Reviewer", "seat": 0})
+            dm2 = dm2_res.get("group") or dm2_res.get("group_id")
+            _api(port, "POST", "/api/post", {"group": dm2, "content": "Privacy scrub and responsive layout checks passed.", "seat": 2})
+
+            # Pair mobile device for Maya · Steward, and send it a DM + @mention so Activity Inbox is populated
+            ps = _api(port, "POST", "/api/phone/pair/start", {"seat": 0, "device_name": "Field-Phone"})
+            pc = _api(port, "POST", "/api/phone/pair/claim", {"pair_code": ps["pair_code"], "device_name": "Field-Phone"})
+            mob_token = pc["token"]
+            mob_pk = pc["pubkey"]
+            _api(port, "POST", "/api/join", {"group": g1, "seat": 4})
+            _api(
+                port,
+                "POST",
+                "/api/post",
+                {
+                    "group": g1,
+                    "content": "@Field-Phone Carrier-agnostic sync and mobile Inbox are ready for review.",
+                    "mentions": [mob_pk],
+                    "seat": 2,
+                },
+            )
+            dm_mob_res = _api(port, "POST", "/api/dm", {"pubkey": mob_pk, "name": "Field-Phone", "seat": 1})
+            dm_mob = dm_mob_res.get("group") or dm_mob_res.get("group_id")
+            _api(
+                port,
+                "POST",
+                "/api/post",
+                {"group": dm_mob, "content": "Desktop and mobile captures are ready for inspection.", "seat": 1},
+            )
+
+            prof = tp / "chrome"
+            prof.mkdir()
+            proc = subprocess.Popen(
+                [
+                    browser,
+                    "--headless=new",
+                    "--no-sandbox",
+                    "--disable-gpu",
+                    f"--user-data-dir={prof}",
+                    "--remote-debugging-port=0",
+                    f"http://localhost:{port}/",
+                ],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            dt_file = prof / "DevToolsActivePort"
+            for _ in range(50):
+                if dt_file.is_file() and dt_file.read_text().strip():
+                    break
+                time.sleep(0.1)
+            cdp_port = int(dt_file.read_text().splitlines()[0])
+            targets = wait_http_json(f"http://localhost:{cdp_port}/json")
+            page_target = next(t for t in targets if t.get("type") == "page")
+            cdp = CdpClient(page_target["webSocketDebuggerUrl"])
+
+            # (a) Active desktop room with expanded thread + presentation mode + entity popover
+            cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 800, "deviceScaleFactor": 1, "mobile": False})
+            time.sleep(1.5)
+            cdp.call(
+                "Runtime.evaluate",
+                {
+                    "expression": """
+                    (() => {
+                      const rooms = Array.from(document.querySelectorAll('#rooms li'));
+                      const target = rooms.find(el => el.textContent.includes('forest-mesh'));
+                      if (target) target.click();
+                    })();
+                    """
+                },
+            )
+            time.sleep(0.6)
+            cdp.call(
+                "Runtime.evaluate",
+                {
+                    "expression": """
+                    (() => {
+                      const btns = Array.from(document.querySelectorAll('#posts button'));
+                      const tbtn = btns.find(b => /2 thread/i.test(b.textContent || ''));
+                      if (tbtn) tbtn.click();
+                    })();
+                    """
+                },
+            )
+            time.sleep(0.6)
+            _capture(cdp, out_dir / "05-active-thread-desktop.png")
+
+            # (b) Writing Intelligence inline correction / sentence repair in action
+            cdp.call(
+                "Runtime.evaluate",
+                {
+                    "expression": """
+                    (() => {
+                      document.body.click();
+                      localStorage.setItem('hc.writing', JSON.stringify({enabled:true, word:true, sentence:true, ghost:true, timing:'pause', pauseMs:400}));
+                      location.reload();
+                    })();
+                    """
+                },
+            )
+            time.sleep(1.5)
+            cdp.call(
+                "Runtime.evaluate",
+                {
+                    "expression": """
+                    (() => {
+                      const rooms = Array.from(document.querySelectorAll('#rooms li'));
+                      const target = rooms.find(el => el.textContent.includes('forest-mesh'));
+                      if (target) target.click();
+                    })();
+                    """
+                },
+            )
+            time.sleep(0.5)
+            cdp.call(
+                "Runtime.evaluate",
+                {
+                    "expression": """
+                    (() => {
+                      const ta = document.querySelector('#composer textarea[name="content"]');
+                      if (ta) {
+                        ta.focus();
+                        ta.value = 'Teh sovereign node syncs cleanly witout a central relay.';
+                        ta.dispatchEvent(new Event('input', { bubbles: true }));
+                      }
+                    })();
+                    """
+                },
+            )
+            time.sleep(0.8)
+            _capture(cdp, out_dir / "06-writing-intelligence.png")
+
+            # (d) Experiments drawer + Pocket Listen (Kokoro)
+            cdp.call(
+                "Runtime.evaluate",
+                {
+                    "expression": """
+                    (() => {
+                      const sum = Array.from(document.querySelectorAll('summary, button')).find(b => /Experiments/i.test(b.textContent || ''));
+                      if (sum) {
+                        const det = sum.closest('details');
+                        if (det) det.open = true;
+                        else sum.click();
+                      }
+                    })();
+                    """
+                },
+            )
+            time.sleep(0.6)
+            _capture(cdp, out_dir / "08-experiments-listen.png")
+
+            # (c) Populated mobile Activity Inbox
+            cdp.call("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 2, "mobile": True})
+            cdp.call(
+                "Runtime.evaluate",
+                {
+                    "expression": f"localStorage.setItem('hypha_mobile_token', {json.dumps(mob_token)}); location.href = '/mobile';"
+                },
+            )
+            time.sleep(1.8)
+            cdp.call(
+                "Runtime.evaluate",
+                {
+                    "expression": """
+                    (() => {
+                      const inboxBtn = document.querySelector('.tab-btn[data-tab="inbox"]');
+                      if (inboxBtn) inboxBtn.click();
+                    })();
+                    """
+                },
+            )
+            time.sleep(0.6)
+            _capture(cdp, out_dir / "07-mobile-inbox.png")
+            cdp.sock.close()
+        finally:
+            if proc:
+                proc.terminate()
+                proc.wait(timeout=5)
+            demo.close()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Seed an isolated HyphaComms demo and capture showcase screenshots.")
+    parser.add_argument("--repo", type=Path, default=Path("."), help="Path to HyphaComms checkout")
+    parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "screenshots", help="Output directory")
+    args = parser.parse_args()
+    seed_and_capture(args.repo.resolve(), args.out.resolve())
+    print("Seeded demo and captured 4 Edition 3 screenshots cleanly.")
+
+
+if __name__ == "__main__":
+    main()
