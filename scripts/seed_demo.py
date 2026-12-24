@@ -102,7 +102,12 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
             _api(port, "POST", "/api/profile", {"name": "Lumen · Reviewer", "seat": 2})
             _api(port, "POST", "/api/profile", {"name": "Moss · Coordinator", "seat": 3})
 
-            # Seed an active open-join room with threads and reactions
+            # Seed a request-to-join room first so it is the initial active room while forest-mesh stays unread
+            g2 = _api(port, "POST", "/api/group", {"name": "release-review", "visibility": "open", "seat": 0})["event_id"]
+            _api(port, "POST", "/api/setting", {"group": g2, "key": "join", "value": "request", "seat": 0})
+            _api(port, "POST", "/api/join-request", {"group": g2, "seat": 2, "note": "Ready to review"})
+
+            # Seed an active open-join room with threads and reactions (stays unread on initial load)
             g1 = _api(port, "POST", "/api/group", {"name": "forest-mesh", "visibility": "open", "seat": 0})["event_id"]
             _api(port, "POST", "/api/setting", {"group": g1, "key": "guest", "value": "member", "seat": 0})
             _api(port, "POST", "/api/setting", {"group": g1, "key": "topic", "value": "Local-first coordination & modular capabilities", "seat": 0})
@@ -119,16 +124,6 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
                     "seat": 0,
                 },
             )["event_id"]
-            _api(
-                port,
-                "POST",
-                "/api/post",
-                {
-                    "group": g1,
-                    "content": "Verified the 1 GiB resumable transfer suite and private-room SSE isolation.",
-                    "seat": 1,
-                },
-            )
             _api(port, "POST", "/api/react", {"group": g1, "target": root_post, "emoji": "👍", "seat": 1})
             _api(port, "POST", "/api/react", {"group": g1, "target": root_post, "emoji": "👀", "seat": 2})
             _api(
@@ -154,10 +149,7 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
                 },
             )
 
-            # Seed a request-to-join room + DM activity for mobile Inbox
-            g2 = _api(port, "POST", "/api/group", {"name": "release-review", "visibility": "open", "seat": 0})["event_id"]
-            _api(port, "POST", "/api/setting", {"group": g2, "key": "join", "value": "request", "seat": 0})
-            _api(port, "POST", "/api/join-request", {"group": g2, "seat": 2, "note": "Ready to review"})
+            # Seed DM activity for desktop Inbox and mobile Inbox
 
             seats = _api(port, "GET", "/api/seats")["seats"]
             cedar_pk = seats[1]["pubkey"]
@@ -195,6 +187,8 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
                 {"group": dm_mob, "content": "Desktop and mobile captures are ready for inspection.", "seat": 1},
             )
 
+            # Ensure seat 0 (Maya · Steward) is the active desktop seat before opening browser
+            _api(port, "POST", "/api/seat", {"op": "use", "n": 0})
             prof = tp / "chrome"
             prof.mkdir()
             proc = subprocess.Popen(
@@ -220,19 +214,119 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
             page_target = next(t for t in targets if t.get("type") == "page")
             cdp = CdpClient(page_target["webSocketDebuggerUrl"])
 
-            # (a) Active desktop room with expanded thread + reactions
-            cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 800, "deviceScaleFactor": 1, "mobile": False})
+            # (a) Buzz-style 3-column Desktop Inbox (left rail + middle Inbox + right conversation with NEW divider & hover bar)
+            cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False})
             _wait_js(
                 cdp,
-                "Array.from(document.querySelectorAll('#channels-section li, #channels-section button')).some(el => (el.textContent || '').includes('forest-mesh'))",
-                desc="forest-mesh room in sidebar",
+                "Boolean(document.querySelector('#inbox-open')) && Array.from(document.querySelectorAll('#channels-section li, #channels-section button')).some(el => (el.textContent || '').includes('release-review'))",
+                desc="inbox button and release-review room in sidebar",
+            )
+            # Mark forest-mesh initial root post as seen, then switch to release-review so subsequent posts in forest-mesh become unread
+            cdp.call(
+                "Runtime.evaluate",
+                {
+                    "expression": """
+                    (() => {
+                      const fm = Array.from(document.querySelectorAll('#channels-section button')).find(el => (el.textContent || '').includes('forest-mesh'));
+                      if (fm) fm.click();
+                    })();
+                    """
+                },
+            )
+            _wait_js(
+                cdp,
+                "(document.querySelector('#room-name, h1, .room-head, main')?.textContent || '').includes('forest-mesh')",
+                desc="forest-mesh initial read",
             )
             cdp.call(
                 "Runtime.evaluate",
                 {
                     "expression": """
                     (() => {
-                      const target = Array.from(document.querySelectorAll('#channels-section li, #channels-section button')).find(el => (el.textContent || '').includes('forest-mesh'));
+                      const rr = Array.from(document.querySelectorAll('#channels-section button')).find(el => (el.textContent || '').includes('release-review'));
+                      if (rr) rr.click();
+                    })();
+                    """
+                },
+            )
+            _wait_js(
+                cdp,
+                "(document.querySelector('#room-name, h1, .room-head, main')?.textContent || '').includes('release-review')",
+                desc="switched to release-review",
+            )
+            # Now post unread messages in forest-mesh and DMs so rail pills, middle Inbox, and NEW divider are all populated
+            _api(
+                port,
+                "POST",
+                "/api/post",
+                {
+                    "group": g1,
+                    "content": "Verified the 1 GiB resumable transfer suite and private-room SSE isolation.",
+                    "seat": 1,
+                },
+            )
+            _api(
+                port,
+                "POST",
+                "/api/post",
+                {
+                    "group": g1,
+                    "content": "@Maya Buzz-style 3-column Inbox, NEW divider, and SVG stroke icons are live on main.",
+                    "seat": 2,
+                },
+            )
+            # Post a real attachment in forest-mesh so Entities & details holds it while the timeline stays clean
+            att_bytes = b"HyphaComms architecture notes: batch blob upload + clean timeline.\n"
+            att_up = _api(
+                port,
+                "POST",
+                "/api/blob",
+                {
+                    "group": g1,
+                    "hex": att_bytes.hex(),
+                    "name": "mesh-notes.txt",
+                    "mime": "text/plain",
+                    "seat": 1,
+                },
+            )
+            _api(
+                port,
+                "POST",
+                "/api/post",
+                {
+                    "group": g1,
+                    "content": "Attached the updated mesh notes for review.",
+                    "attachments": [
+                        {
+                            "hash": att_up["blob_hash"],
+                            "name": "mesh-notes.txt",
+                            "size": len(att_bytes),
+                            "mime": "text/plain",
+                        }
+                    ],
+                    "seat": 1,
+                },
+            )
+            _api(port, "POST", "/api/post", {"group": dm1, "content": "Batch blob uploads and the 5k-event fold are green on main.", "seat": 0})
+            _api(port, "POST", "/api/post", {"group": dm2, "content": "Privacy scrub and responsive layout checks passed.", "seat": 2})
+            # Reload with unread > 0 to capture the clean Inbox landing state
+            cdp.call("Runtime.evaluate", {"expression": "location.reload();"})
+            time.sleep(0.8)
+            _wait_js(
+                cdp,
+                "Boolean(document.querySelector('#inbox-badge') && !document.querySelector('#inbox-badge').hidden) && Array.from(document.querySelectorAll('#inbox-activity .inbox-row')).some(el => (el.textContent || '').includes('forest-mesh'))",
+                desc="Inbox landing with unread badge and populated Inbox list",
+            )
+            time.sleep(0.3)
+            _capture(cdp, out_dir / "09-buzz-inbox-desktop.png")
+
+            # (a2) 1:1 DM titled with the other participant's name (Cedar · Builder)
+            cdp.call(
+                "Runtime.evaluate",
+                {
+                    "expression": """
+                    (() => {
+                      const target = Array.from(document.querySelectorAll('#dms-section button')).find(el => (el.textContent || '').includes('Cedar · Builder'));
                       if (target) target.click();
                     })();
                     """
@@ -240,27 +334,52 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
             )
             _wait_js(
                 cdp,
-                "(document.querySelector('#room-name, h1, .room-head, main')?.textContent || '').includes('forest-mesh') && Array.from(document.querySelectorAll('#posts button')).some(b => /2 thread/i.test(b.textContent || ''))",
-                desc="forest-mesh active with 2 thread replies button",
+                "(document.querySelector('#room-name, h1, .room-head, main')?.textContent || '').includes('Cedar · Builder') && (document.querySelector('#posts')?.textContent || '').includes('Desktop and mobile captures are ready for inspection')",
+                desc="1:1 DM titled with other participant's name",
             )
+            time.sleep(0.3)
+            _capture(cdp, out_dir / "11-dm-other-name-desktop.png")
+
+            # (b) Clean 2-column full conversation view (click rail room to close middle Inbox)
             cdp.call(
                 "Runtime.evaluate",
                 {
                     "expression": """
                     (() => {
-                      const tbtn = Array.from(document.querySelectorAll('#posts button')).find(b => /2 thread/i.test(b.textContent || ''));
-                      if (tbtn) tbtn.click();
+                      const target = Array.from(document.querySelectorAll('#channels-section button')).find(el => (el.textContent || '').includes('forest-mesh'));
+                      if (target) target.click();
                     })();
                     """
                 },
             )
             _wait_js(
                 cdp,
-                "(document.querySelector('#posts')?.textContent || '').includes('Side thread keeps verification notes tidy')",
-                desc="expanded side thread replies",
+                "(document.querySelector('#room-name, h1, .room-head, main')?.textContent || '').includes('forest-mesh') && (document.querySelector('#posts')?.textContent || '').includes('Attached the updated mesh notes for review')",
+                desc="forest-mesh active in clean 2-column view",
             )
             time.sleep(0.3)
-            _capture(cdp, out_dir / "05-active-thread-desktop.png")
+            _capture(cdp, out_dir / "10-clean-conversation-desktop.png")
+
+            # (b2) Entities & details drawer holding attachments
+            cdp.call(
+                "Runtime.evaluate",
+                {
+                    "expression": """
+                    (() => {
+                      const closeBtn = Array.from(document.querySelectorAll('#posts button')).find(b => (b.textContent || '').trim() === 'Close');
+                      if (closeBtn) closeBtn.click();
+                      document.querySelector('#members-toggle')?.click();
+                    })();
+                    """
+                },
+            )
+            _wait_js(
+                cdp,
+                "document.querySelector('#members-toggle')?.getAttribute('aria-expanded') === 'true' && (document.querySelector('#members')?.textContent || '').includes('mesh-notes.txt')",
+                desc="Entities & details drawer open with mesh-notes.txt attachment",
+            )
+            time.sleep(0.3)
+            _capture(cdp, out_dir / "12-entities-attachments-desktop.png")
 
             # (b) Writing Intelligence inline correction / sentence repair in action
             cdp.call(
@@ -285,7 +404,7 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
                 {
                     "expression": """
                     (() => {
-                      const target = Array.from(document.querySelectorAll('#channels-section li, #channels-section button')).find(el => (el.textContent || '').includes('forest-mesh'));
+                      const target = Array.from(document.querySelectorAll('#channels-section button')).find(el => (el.textContent || '').includes('forest-mesh'));
                       if (target) target.click();
                     })();
                     """
@@ -317,13 +436,17 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
             time.sleep(0.3)
             _capture(cdp, out_dir / "06-writing-intelligence.png")
 
-            # (d) Experiments drawer + Pocket Listen (Kokoro)
+            # (d) Settings modal -> Experiments drawer + Pocket Listen (Kokoro)
             cdp.call(
                 "Runtime.evaluate",
                 {
                     "expression": """
                     (() => {
-                      const sum = Array.from(document.querySelectorAll('summary, button')).find(b => /Experiments/i.test(b.textContent || ''));
+                      const dlg = document.querySelector('#settings-modal');
+                      if (dlg && !dlg.open && typeof dlg.showModal === 'function') dlg.showModal();
+                      const expNav = Array.from(document.querySelectorAll('#settings-modal button')).find(b => /Experimental Features/i.test(b.textContent || ''));
+                      if (expNav) expNav.click();
+                      const sum = Array.from(document.querySelectorAll('#settings-modal summary')).find(b => /Experiments/i.test(b.textContent || ''));
                       if (sum) {
                         const det = sum.closest('details');
                         if (det) det.open = true;
@@ -335,8 +458,8 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
             )
             _wait_js(
                 cdp,
-                "(document.body.textContent || '').includes('Pocket Listen (Kokoro TTS)')",
-                desc="Experiments drawer with Pocket Listen",
+                "Boolean(document.querySelector('#settings-modal')?.open) && (document.querySelector('#settings-modal')?.textContent || '').includes('Pocket Listen (Kokoro TTS)')",
+                desc="Experiments drawer with Pocket Listen inside Settings modal",
             )
             time.sleep(0.3)
             _capture(cdp, out_dir / "08-experiments-listen.png")
@@ -382,7 +505,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "screenshots", help="Output directory")
     args = parser.parse_args()
     seed_and_capture(args.repo.resolve(), args.out.resolve())
-    print("Seeded demo and captured 4 Edition 3 screenshots cleanly.")
+    print("Seeded demo and captured Edition 4 screenshots cleanly.")
 
 
 if __name__ == "__main__":
