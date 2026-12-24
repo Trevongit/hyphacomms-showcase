@@ -275,69 +275,70 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
                     "seat": 2,
                 },
             )
-            _api(port, "POST", "/api/post", {"group": dm1, "content": "Desktop and mobile captures are ready for inspection.", "seat": 1})
-            _api(port, "POST", "/api/post", {"group": dm2, "content": "Privacy scrub and responsive layout checks passed.", "seat": 2})
-            cdp.call("Runtime.evaluate", {"expression": "if (typeof refresh === 'function') refresh();"})
-            _wait_js(
-                cdp,
-                "Boolean(document.querySelector('#inbox-badge') && !document.querySelector('#inbox-badge').hidden)",
-                desc="unread inbox badge populated",
-            )
-            cdp.call(
-                "Runtime.evaluate",
+            # Post a real attachment in forest-mesh so Entities & details holds it while the timeline stays clean
+            att_bytes = b"HyphaComms architecture notes: batch blob upload + clean timeline.\n"
+            att_up = _api(
+                port,
+                "POST",
+                "/api/blob",
                 {
-                    "expression": "document.querySelector('#inbox-open').click();"
+                    "group": g1,
+                    "hex": att_bytes.hex(),
+                    "name": "mesh-notes.txt",
+                    "mime": "text/plain",
+                    "seat": 1,
                 },
             )
+            _api(
+                port,
+                "POST",
+                "/api/post",
+                {
+                    "group": g1,
+                    "content": "Attached the updated mesh notes for review.",
+                    "attachments": [
+                        {
+                            "hash": att_up["blob_hash"],
+                            "name": "mesh-notes.txt",
+                            "size": len(att_bytes),
+                            "mime": "text/plain",
+                        }
+                    ],
+                    "seat": 1,
+                },
+            )
+            _api(port, "POST", "/api/post", {"group": dm1, "content": "Desktop and mobile captures are ready for inspection.", "seat": 1})
+            _api(port, "POST", "/api/post", {"group": dm2, "content": "Privacy scrub and responsive layout checks passed.", "seat": 2})
+            # Reload with unread > 0 to capture the clean Inbox landing state
+            cdp.call("Runtime.evaluate", {"expression": "location.reload();"})
+            time.sleep(0.8)
             _wait_js(
                 cdp,
-                "Array.from(document.querySelectorAll('#inbox-activity .inbox-row')).some(el => (el.textContent || '').includes('forest-mesh'))",
-                desc="forest-mesh row in middle Inbox list",
+                "Boolean(document.querySelector('#inbox-badge') && !document.querySelector('#inbox-badge').hidden) && Array.from(document.querySelectorAll('#inbox-activity .inbox-row')).some(el => (el.textContent || '').includes('forest-mesh'))",
+                desc="Inbox landing with unread badge and populated Inbox list",
             )
+            time.sleep(0.3)
+            _capture(cdp, out_dir / "09-buzz-inbox-desktop.png")
+
+            # (a2) 1:1 DM titled with the other participant's name (Cedar · Builder)
             cdp.call(
                 "Runtime.evaluate",
                 {
                     "expression": """
                     (() => {
-                      const row = Array.from(document.querySelectorAll('#inbox-activity .inbox-row')).find(el => (el.textContent || '').includes('forest-mesh'));
-                      const mainBtn = row ? (row.querySelector('.inbox-open-row') || row) : null;
-                      if (mainBtn) mainBtn.click();
+                      const target = Array.from(document.querySelectorAll('#dms-section button')).find(el => (el.textContent || '').includes('Cedar · Builder'));
+                      if (target) target.click();
                     })();
                     """
                 },
             )
             _wait_js(
                 cdp,
-                "(document.querySelector('#room-name, h1, .room-head, main')?.textContent || '').includes('forest-mesh') && Boolean(document.querySelector('#inbox-new-divider'))",
-                desc="forest-mesh active beside Inbox with NEW divider",
+                "(document.querySelector('#room-name, h1, .room-head, main')?.textContent || '').includes('Cedar · Builder') && (document.querySelector('#posts')?.textContent || '').includes('Desktop and mobile captures are ready for inspection')",
+                desc="1:1 DM titled with other participant's name",
             )
-            # Trigger inline reply bar + hover reaction bar on the second post
-            box_json = cdp.call(
-                "Runtime.evaluate",
-                {
-                    "expression": """
-                    (() => {
-                      const div = document.querySelector('#inbox-new-divider');
-                      if (div) div.scrollIntoView({ block: 'center' });
-                      const posts = Array.from(document.querySelectorAll('#posts > li, #posts > article, #posts .post'));
-                      const target = posts[posts.length - 1];
-                      if (!target) return null;
-                      const replyBtn = target.querySelector('.quick-actions-bar button[aria-label=\"Reply\"], .quick-actions-bar button[title=\"Reply\"]');
-                      if (replyBtn) replyBtn.click();
-                      if (div) div.scrollIntoView({ block: 'center' });
-                      const r = target.getBoundingClientRect();
-                      return JSON.stringify({x: r.left + r.width * 0.5, y: r.top + Math.min(20, r.height * 0.4)});
-                    })();
-                    """,
-                    "returnByValue": True,
-                },
-            )
-            pos_raw = (box_json.get("result") or {}).get("value")
-            if pos_raw:
-                pos = json.loads(pos_raw)
-                cdp.call("Input.dispatchMouseEvent", {"type": "mouseMoved", "x": pos["x"], "y": pos["y"]})
             time.sleep(0.3)
-            _capture(cdp, out_dir / "09-buzz-inbox-desktop.png")
+            _capture(cdp, out_dir / "11-dm-other-name-desktop.png")
 
             # (b) Clean 2-column full conversation view (click rail room to close middle Inbox)
             cdp.call(
@@ -374,6 +375,27 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
             )
             time.sleep(0.3)
             _capture(cdp, out_dir / "10-clean-conversation-desktop.png")
+
+            # (b2) Entities & details drawer holding attachments
+            cdp.call(
+                "Runtime.evaluate",
+                {
+                    "expression": """
+                    (() => {
+                      const closeBtn = Array.from(document.querySelectorAll('#posts button')).find(b => (b.textContent || '').trim() === 'Close');
+                      if (closeBtn) closeBtn.click();
+                      document.querySelector('#members-toggle')?.click();
+                    })();
+                    """
+                },
+            )
+            _wait_js(
+                cdp,
+                "document.querySelector('#members-toggle')?.getAttribute('aria-expanded') === 'true' && (document.querySelector('#members')?.textContent || '').includes('mesh-notes.txt')",
+                desc="Entities & details drawer open with mesh-notes.txt attachment",
+            )
+            time.sleep(0.3)
+            _capture(cdp, out_dir / "12-entities-attachments-desktop.png")
 
             # (b) Writing Intelligence inline correction / sentence repair in action
             cdp.call(
