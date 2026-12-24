@@ -317,19 +317,6 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
                 "Boolean(document.querySelector('#inbox-badge') && !document.querySelector('#inbox-badge').hidden) && Array.from(document.querySelectorAll('#inbox-activity .inbox-row')).some(el => (el.textContent || '').includes('forest-mesh'))",
                 desc="Inbox landing with unread badge and populated Inbox list",
             )
-            cdp.call(
-                "Runtime.evaluate",
-                {
-                    "expression": """
-                    (() => {
-                      const s = document.createElement('style');
-                      s.id = 'showcase-polish';
-                      s.textContent = ':root { --rail-width: 284px; } .rail, .rail-scroll, #channels-section, #dms-section { overflow-x: hidden !important; }';
-                      document.head.appendChild(s);
-                    })();
-                    """
-                },
-            )
             time.sleep(0.3)
             _capture(cdp, out_dir / "09-buzz-inbox-desktop.png")
 
