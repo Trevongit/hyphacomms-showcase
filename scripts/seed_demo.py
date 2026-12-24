@@ -215,7 +215,7 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
             cdp = CdpClient(page_target["webSocketDebuggerUrl"])
 
             # (a) Buzz-style 3-column Desktop Inbox (left rail + middle Inbox + right conversation with NEW divider & hover bar)
-            cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 800, "deviceScaleFactor": 1, "mobile": False})
+            cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False})
             _wait_js(
                 cdp,
                 "Boolean(document.querySelector('#inbox-open')) && Array.from(document.querySelectorAll('#channels-section li, #channels-section button')).some(el => (el.textContent || '').includes('release-review'))",
@@ -307,7 +307,7 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
                     "seat": 1,
                 },
             )
-            _api(port, "POST", "/api/post", {"group": dm1, "content": "Desktop and mobile captures are ready for inspection.", "seat": 1})
+            _api(port, "POST", "/api/post", {"group": dm1, "content": "Batch blob uploads and the 5k-event fold are green on main.", "seat": 0})
             _api(port, "POST", "/api/post", {"group": dm2, "content": "Privacy scrub and responsive layout checks passed.", "seat": 2})
             # Reload with unread > 0 to capture the clean Inbox landing state
             cdp.call("Runtime.evaluate", {"expression": "location.reload();"})
@@ -316,6 +316,19 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
                 cdp,
                 "Boolean(document.querySelector('#inbox-badge') && !document.querySelector('#inbox-badge').hidden) && Array.from(document.querySelectorAll('#inbox-activity .inbox-row')).some(el => (el.textContent || '').includes('forest-mesh'))",
                 desc="Inbox landing with unread badge and populated Inbox list",
+            )
+            cdp.call(
+                "Runtime.evaluate",
+                {
+                    "expression": """
+                    (() => {
+                      const s = document.createElement('style');
+                      s.id = 'showcase-polish';
+                      s.textContent = ':root { --rail-width: 284px; } .rail, .rail-scroll, #channels-section, #dms-section { overflow-x: hidden !important; }';
+                      document.head.appendChild(s);
+                    })();
+                    """
+                },
             )
             time.sleep(0.3)
             _capture(cdp, out_dir / "09-buzz-inbox-desktop.png")
@@ -354,24 +367,8 @@ def seed_and_capture(repo_dir: Path, out_dir: Path) -> None:
             )
             _wait_js(
                 cdp,
-                "(document.querySelector('#room-name, h1, .room-head, main')?.textContent || '').includes('forest-mesh') && Array.from(document.querySelectorAll('#posts button')).some(b => /2 thread/i.test(b.textContent || ''))",
+                "(document.querySelector('#room-name, h1, .room-head, main')?.textContent || '').includes('forest-mesh') && (document.querySelector('#posts')?.textContent || '').includes('Attached the updated mesh notes for review')",
                 desc="forest-mesh active in clean 2-column view",
-            )
-            cdp.call(
-                "Runtime.evaluate",
-                {
-                    "expression": """
-                    (() => {
-                      const tbtn = Array.from(document.querySelectorAll('#posts button')).find(b => /2 thread/i.test(b.textContent || ''));
-                      if (tbtn) tbtn.click();
-                    })();
-                    """
-                },
-            )
-            _wait_js(
-                cdp,
-                "(document.querySelector('#posts')?.textContent || '').includes('Side thread keeps verification notes tidy')",
-                desc="expanded side thread replies",
             )
             time.sleep(0.3)
             _capture(cdp, out_dir / "10-clean-conversation-desktop.png")
