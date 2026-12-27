@@ -20,8 +20,8 @@ Public YouTube briefings from Middle Way Labs (`https://www.youtube.com/@middlew
 
 - Edge-only, replaceable bridges (HyphaLinks) with explicit scope, clear attribution, recoverability, and loop guards.
 - Four-way architectural separation: Public Community Bridges, Private Engineering Event Bridges, Intelligent Mediators, and Independent Contractors.
-- Live reference pair: two-way Slack community bridge and deterministic GitHub ETag event bridge.
-- Approved prototype track: X Bridge, interactive AI Curator Entity (with metabolic silence and reported facts / interpretation / speculation clarity), and standalone local Pocket Listen.
+- Live today: two-way Slack community bridge, deterministic GitHub ETag event bridge, and standalone local Pocket Listen TTS daemon.
+- Approved prototype track: X Bridge and interactive AI Curator Entity (with metabolic silence and reported facts / interpretation / speculation clarity).
 - Three independent, complementary pillars: HyphaComms, Sovereign Patterns, and the Gearing Engine.
 - Mutually enriching Engineering and Knowledge cycles, plus five-stage discovery triage (Pass, Watch, Investigate, Ingredient, Archive).
 
@@ -35,9 +35,9 @@ Public YouTube briefings from Middle Way Labs (`https://www.youtube.com/@middlew
 
 ## Honest status split
 
-- Live today on the showcase: local-first signed-event mesh, desktop and mobile UI, Writing Intelligence, opt-in Pocket Listen TTS, group DMs, and related Edition 4 capabilities dated to the Fourth Edition snapshot.
-- Live demonstrated bridges named in the HyphaLinks briefing: two-way Slack community bridge and deterministic GitHub ETag event bridge.
-- Approved prototype track named in the HyphaLinks briefing: X Bridge, interactive AI Curator Entity, and standalone local Pocket Listen.
+- Live today on the showcase: local-first signed-event mesh, desktop and mobile UI, Writing Intelligence, standalone local Pocket Listen TTS daemon, group DMs, and related Edition 4 capabilities dated to the Fourth Edition snapshot.
+- Live demonstrated functionality named in the HyphaLinks briefing: two-way Slack community bridge, deterministic GitHub ETag event bridge, and standalone local Pocket Listen TTS daemon.
+- Approved prototype track named in the HyphaLinks briefing: X Bridge and interactive AI Curator Entity.
 - Projected / Planned on the showcase: three-pathway interoperability roadmap, participation tiers, opaque outbound-WSS mailbox, and Iroh P2P QUIC connector. These are not live today.
 
 ## Optional
