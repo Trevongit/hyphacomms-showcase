@@ -124,6 +124,54 @@ footer a{color:var(--muted)}footer a:hover{color:var(--green)}
 @media(max-width:520px){.briefing-card{padding:14px}.yt-play-icon{right:10px;bottom:10px;width:52px;height:52px;font-size:18px}}
 
 /* Mobile-only: tighter path from the hero to the first briefing video. Desktop stays unchanged. */
+/* --- Living Roadmap & Achievements: Middle Way Labs editorial palette --- */
+.living-roadmap{
+  --deep:#1F6F78;
+  --teal:#2A9D8F;
+  --gold:#E9C46A;
+  --bg:#FBFAF5;
+  --ink:#1d3336;
+  --muted-road:#4d676b;
+  --line-road:#d7e3e1;
+  margin:10px 0 90px;
+  padding:42px 34px 38px;
+  background:var(--bg);
+  color:var(--ink);
+  border:1px solid #d5e4e2;
+  border-radius:22px;
+  box-shadow:0 22px 60px #1f6f7814;
+}
+.living-roadmap .section-head{max-width:760px;margin-bottom:28px}
+.living-roadmap .eyebrow{color:var(--deep)}
+.living-roadmap .section-head h2{font:600 46px/1.05 Manrope,sans-serif;letter-spacing:-.065em;margin:0;color:var(--ink)}
+.living-roadmap .section-head>p{font-size:15px;line-height:1.7;color:var(--muted-road);margin:18px 0 0;max-width:640px}
+.roadmap-subscribe{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+.roadmap-subscribe-btn{display:inline-flex;align-items:center;background:var(--deep);color:#FBFAF5;text-decoration:none;border-radius:8px;padding:13px 16px;font:600 13px 'DM Sans',sans-serif;box-shadow:0 10px 24px #1f6f7826}
+.roadmap-subscribe-btn:hover{background:#185860}
+.roadmap-subscribe-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.roadmap-subscribe-note{margin:0;font:500 12px 'DM Mono',monospace;letter-spacing:.03em;color:var(--muted-road)}
+.roadmap-lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.roadmap-lane{background:#fff;border:1px solid var(--line-road);border-radius:16px;padding:20px 18px 8px;min-width:0}
+.roadmap-lane-shipped{border-top:4px solid var(--gold)}
+.roadmap-lane-building{border-top:4px solid var(--teal)}
+.roadmap-lane-exploring{border-top:4px solid var(--deep)}
+.roadmap-lane-head{margin:0 0 8px}
+.roadmap-lane-head .eyebrow{margin:0 0 10px}
+.roadmap-lane h3{font:600 22px/1.2 Manrope,sans-serif;letter-spacing:-.03em;margin:0 0 8px;color:var(--ink)}
+.roadmap-lane-shipped h3 span{color:#b0892a}
+.roadmap-lane-head p{margin:0;font-size:13px;line-height:1.6;color:var(--muted-road)}
+.roadmap-list{list-style:none;margin:14px 0 0;padding:0}
+.roadmap-list li{padding:14px 0;border-top:1px solid var(--line-road)}
+.roadmap-list time,.roadmap-order{display:inline-block;font:500 10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.07em;margin:0 0 6px}
+.roadmap-lane-shipped time{color:#8a6a1d}
+.roadmap-lane-building .roadmap-order{color:var(--teal)}
+.roadmap-lane-exploring .roadmap-order{color:var(--deep)}
+.roadmap-list h4{font:600 15px/1.35 Manrope,sans-serif;letter-spacing:-.02em;margin:0 0 6px;color:var(--ink)}
+.roadmap-list p{margin:0;font-size:13px;line-height:1.6;color:var(--muted-road)}
+.roadmap-list code{font-family:'DM Mono',monospace;font-size:11px;background:#eef6f5;padding:1px 5px;border-radius:4px;color:var(--ink)}
+@media(max-width:980px){.roadmap-lanes{grid-template-columns:1fr;gap:16px}.living-roadmap{padding:32px 22px 28px;margin-bottom:70px}.living-roadmap .section-head h2{font-size:40px}}
+@media(max-width:520px){.living-roadmap{padding:26px 16px 22px;border-radius:16px;margin-bottom:54px}.living-roadmap .section-head h2{font-size:32px}.roadmap-subscribe{align-items:stretch;flex-direction:column;gap:10px}.roadmap-subscribe-btn{justify-content:center;text-align:center}.roadmap-lane{padding:16px 14px 6px}.roadmap-lane h3{font-size:20px}}
+
 @media(max-width:800px){
   .edition-bar{margin-top:10px;padding:8px 12px;gap:6px}
   .hero{gap:20px;padding:28px 0 22px}

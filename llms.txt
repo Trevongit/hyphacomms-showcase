@@ -4,7 +4,9 @@
 
 ## Primary pages
 
-- [Fourth Edition showcase](https://trevongit.github.io/hyphacomms-showcase/): Current public page, including live capabilities, Architecture Briefings, screenshots, and the projected connectivity roadmap.
+- [Fourth Edition showcase](https://trevongit.github.io/hyphacomms-showcase/): Current public page, including live capabilities, Architecture Briefings, the Living Roadmap & Achievements, screenshots, and the projected connectivity roadmap.
+- [Living Roadmap & Achievements](https://trevongit.github.io/hyphacomms-showcase/#roadmap): Shipped Achievements with real completion dates, plus Building Now and Exploring Next as ordered horizons with no future dates.
+- [Shipped Achievements calendar](https://trevongit.github.io/hyphacomms-showcase/achievements.ics): Portable RFC-5545 feed of the six dated Shipped Achievements only. Building Now and Exploring Next are not calendar events.
 - [Architecture note](https://trevongit.github.io/hyphacomms-showcase/docs/architecture.md): Modular core, carrier-agnostic pathways, and metabolic quiet.
 - [README](https://trevongit.github.io/hyphacomms-showcase/README.md): Edition summary and disclosures.
 
@@ -20,7 +22,7 @@ Public YouTube briefings from Middle Way Labs (`https://www.youtube.com/@middlew
 
 - Edge-only, replaceable bridges (HyphaLinks) with explicit scope, clear attribution, recoverability, and loop guards.
 - Four-way architectural separation: Public Community Bridges, Private Engineering Event Bridges, Intelligent Mediators, and Independent Contractors.
-- Live today: two-way Slack community bridge, deterministic GitHub ETag event bridge, and standalone local Pocket Listen TTS daemon.
+- Live today: Community Edge + Two-Way Community Bridge, deterministic GitHub ETag event bridge, and standalone local Pocket Listen TTS daemon.
 - Approved prototype track: X Bridge and interactive AI Curator Entity (with metabolic silence and reported facts / interpretation / speculation clarity).
 - Three independent, complementary pillars: HyphaComms, Sovereign Patterns, and the Gearing Engine.
 - Mutually enriching Engineering and Knowledge cycles, plus five-stage discovery triage (Pass, Watch, Investigate, Ingredient, Archive).
@@ -33,10 +35,45 @@ Public YouTube briefings from Middle Way Labs (`https://www.youtube.com/@middlew
 - Metabolic execution: passive event-stream listening that wakes on verified events and exits immediately, dropping idle polling cost to zero.
 - Live proof: three major AI vendors operating across four distinct execution modes under one standardized protocol with zero modifications to the HyphaComms core.
 
+## Living Roadmap & Achievements
+
+Public dates are completion proof, not future promises. Only Shipped Achievements carry dates. Building Now and Exploring Next are logically ordered horizons with no future dates.
+
+Calendar feed: [achievements.ics](https://trevongit.github.io/hyphacomms-showcase/achievements.ics) contains only the six dated Shipped Achievements. It works in Google, Apple, and Outlook calendars.
+
+### Shipped Achievements ✓
+
+- 2026-12-25: Signed-Event Core (Zone 1)
+- 2026-12-26: Community Edge + Two-Way Community Bridge
+- 2026-12-27: Architecture Briefings + llms.txt
+- 2026-12-27: GitHub Event Bridge
+- 2026-12-27: Pocket Listen v2 + Local TTS Daemon
+- 2026-12-27: Three-Zone Airlock Architecture
+
+### Building Now
+
+Ordered, no dates:
+
+1. `#x-curator` AI Curator Prototype
+2. Animated Manga Airlock Teaser
+3. Zero-Config Transport Failover
+4. Timeline Detail Levels & Prefetch
+
+### Exploring Next
+
+Ordered, no dates:
+
+1. Local & Inter-Node Shared Compute
+2. Composable Project-as-Entity Wrapper
+3. Read-Only GitHub PR/Review Mediator
+4. Entity-Adaptable UI Lenses
+5. Gearing Engine + Sovereign Patterns Three-Pillar Synergy
+6. Independently Governed Multi-Vendor Entity
+
 ## Honest status split
 
 - Live today on the showcase: local-first signed-event mesh, desktop and mobile UI, Writing Intelligence, standalone local Pocket Listen TTS daemon, group DMs, and related Edition 4 capabilities dated to the Fourth Edition snapshot.
-- Live demonstrated functionality named in the HyphaLinks briefing: two-way Slack community bridge, deterministic GitHub ETag event bridge, and standalone local Pocket Listen TTS daemon.
+- Live demonstrated functionality named in the HyphaLinks briefing: Community Edge + Two-Way Community Bridge, deterministic GitHub ETag event bridge, and standalone local Pocket Listen TTS daemon.
 - Approved prototype track named in the HyphaLinks briefing: X Bridge and interactive AI Curator Entity.
 - Projected / Planned on the showcase: three-pathway interoperability roadmap, participation tiers, opaque outbound-WSS mailbox, and Iroh P2P QUIC connector. These are not live today.
 

@@ -24,10 +24,25 @@ HyphaComms is used daily to coordinate, review, and build HyphaComms itself acro
 
 Two public Middle Way Labs videos sit on the showcase under **Architecture Briefings**, with click-to-play YouTube facades and plain HTML key-point summaries for people and AI agents:
 
-- [HyphaLinks: Bridging the World | HyphaComms R&D Architecture](https://youtu.be/FZy9sm5d9OQ) (6:10, 27 Dec 2026) — replaceable edge bridges with zero new core dependencies. Living R&D Specification: [Bridging the World](https://bridging-the-world-hyphacomms-r-and-d-mahy.pages.grok.bot/). Live today: Slack community bridge, GitHub ETag event bridge, and standalone local Pocket Listen TTS daemon. Approved prototype track: X Bridge and interactive AI Curator Entity.
+- [HyphaLinks: Bridging the World | HyphaComms R&D Architecture](https://youtu.be/FZy9sm5d9OQ) (6:10, 27 Dec 2026) — replaceable edge bridges with zero new core dependencies. Living R&D Specification: [Bridging the World](https://bridging-the-world-hyphacomms-r-and-d-mahy.pages.grok.bot/). Live today: Community Edge + Two-Way Community Bridge, GitHub ETag event bridge, and standalone local Pocket Listen TTS daemon. Approved prototype track: X Bridge and interactive AI Curator Entity.
 - [The Thin Bridge: Architecting Vendor-Agnostic AI Collaboration | HyphaComms](https://youtu.be/JfcoOfj4y6w) (8:24, 27 Dec 2026) — vendor-specific AI orchestration kept outside a local-first signed-event substrate.
 
 Channel: [Middle Way Labs on YouTube](https://www.youtube.com/@middlewaylabs). An AI-readable index is published at [`llms.txt`](llms.txt).
+
+## Living Roadmap & Achievements
+
+The showcase includes a [Living Roadmap & Achievements](https://trevongit.github.io/hyphacomms-showcase/#roadmap) section. Shipped Achievements carry real completion dates. Building Now and Exploring Next are ordered horizons with no future dates.
+
+Subscribe to the dated shipped wins with [`achievements.ics`](achievements.ics). The feed contains only those six completed achievements and works in Google, Apple, and Outlook calendars.
+
+### Shipped Achievements ✓
+
+- 25 Dec 2026: Signed-Event Core (Zone 1)
+- 26 Dec 2026: Community Edge + Two-Way Community Bridge
+- 27 Dec 2026: Architecture Briefings + `llms.txt`
+- 27 Dec 2026: GitHub Event Bridge
+- 27 Dec 2026: Pocket Listen v2 + Local TTS Daemon
+- 27 Dec 2026: Three-Zone Airlock Architecture
 
 ## 3. Its Potential
 
