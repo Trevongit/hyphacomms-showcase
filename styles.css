@@ -122,3 +122,24 @@ footer a{color:var(--muted)}footer a:hover{color:var(--green)}
 .briefing-details b{color:var(--ink);font-weight:600}
 @media(max-width:800px){.briefing-grid{grid-template-columns:1fr}.briefings .section-head h2{font-size:40px}.briefings{padding-bottom:70px}}
 @media(max-width:520px){.briefing-card{padding:14px}.yt-play-icon{right:10px;bottom:10px;width:52px;height:52px;font-size:18px}}
+
+/* Mobile-only: tighter path from the hero to the first briefing video. Desktop stays unchanged. */
+@media(max-width:800px){
+  .edition-bar{margin-top:10px;padding:8px 12px;gap:6px}
+  .hero{gap:20px;padding:28px 0 22px}
+  .hero .lede{margin:16px 0}
+  .hero .actions{flex-direction:column;align-items:stretch;gap:10px}
+  .hero .button{white-space:nowrap;text-align:center}
+  .hero .text-link{text-align:center}
+  .hero .built{margin-top:14px}
+  .hero-shot figcaption{margin-top:8px}
+  .hero + .briefings{padding-top:4px}
+  .briefings{display:flex;flex-direction:column;padding:8px 0 48px}
+  .briefings .section-head{margin-bottom:12px}
+  .briefings .section-head .eyebrow{margin-bottom:10px}
+  .briefings .section-head h2{font-size:32px}
+  .briefings .section-head>p:last-child{margin-top:10px}
+  .briefings-channel{margin-top:10px}
+  .briefing-grid{order:2;margin-top:0;gap:16px}
+  .briefings .limits-box{order:3;margin-top:16px}
+}
