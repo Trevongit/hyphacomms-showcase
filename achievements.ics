@@ -1,0 +1,123 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Middle Way Labs//Shipped Achievements//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Middle Way Labs Shipped Achievements
+X-WR-CALDESC:Dated shipped achievements from the HyphaComms public showcase
+ . Building Now and Exploring Next stay on the living roadmap without futur
+ e calendar promises.
+BEGIN:VEVENT
+UID:mwl-ach-signed-event-core@middlewaylabs.com
+DTSTAMP:20261227T183300Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:✓ Shipped: Signed-Event Core (Zone 1)
+DESCRIPTION:Human glimpse\nThe local-first signed-event core is live: each 
+ computer keeps its own signed log\, works offline\, and syncs peer to peer
+ . Zone 1 stays free of vendor prompts\, routing\, and proprietary tool log
+ ic.\n\nMilestones to tick off:\n[x] Multi-device signed-event mesh live\n[
+ x] Offline-first local event store and deterministic fold\n[x] Zone 1 kept
+  free of vendor-specific logic\n\n---\nROADMAP_META:\nschema: mwl-roadmap/
+ v1\nid: mwl-ach-signed-event-core\nlane: core-ui\nstatus: done\ncompleted_
+ date: 2026-12-25\nhorizon: shipped\nfeed: achievements.ics
+URL:https://trevongit.github.io/hyphacomms-showcase/#roadmap
+TRANSP:TRANSPARENT
+CATEGORIES:Shipped Achievements
+STATUS:COMPLETED
+END:VEVENT
+BEGIN:VEVENT
+UID:mwl-ach-community-edge-bridge@middlewaylabs.com
+DTSTAMP:20261227T183300Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:✓ Shipped: Community Edge + Two-Way Community Bridge
+DESCRIPTION:Human glimpse\nAn external community edge and a two-way communi
+ ty bridge are live\, so outside participants can join a community room whi
+ le the private node stays separate.\n\nMilestones to tick off:\n[x] Commun
+ ity edge reachable from outside the home network\n[x] Two-way community br
+ idge live\n[x] Private rooms kept separate from the community room\n\n---\
+ nROADMAP_META:\nschema: mwl-roadmap/v1\nid: mwl-ach-community-edge-bridge\
+ nlane: bridges-interop\nstatus: done\ncompleted_date: 2026-12-26\nhorizon:
+  shipped\nfeed: achievements.ics
+URL:https://trevongit.github.io/hyphacomms-showcase/#roadmap
+TRANSP:TRANSPARENT
+CATEGORIES:Shipped Achievements
+STATUS:COMPLETED
+END:VEVENT
+BEGIN:VEVENT
+UID:mwl-ach-architecture-briefings@middlewaylabs.com
+DTSTAMP:20261227T183300Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:✓ Shipped: Architecture Briefings + llms.txt on Showcase
+DESCRIPTION:Human glimpse\nThe public showcase gained Architecture Briefing
+ s\, with two public videos and plain summaries that people and AI agents c
+ an read\, plus llms.txt.\n\nMilestones to tick off:\n[x] Two architecture 
+ briefings on the showcase\n[x] Plain key-point summaries beside each brief
+ ing\n[x] llms.txt published for AI readers\n\n---\nROADMAP_META:\nschema: 
+ mwl-roadmap/v1\nid: mwl-ach-architecture-briefings\nlane: media-story\nsta
+ tus: done\ncompleted_date: 2026-12-27\nhorizon: shipped\nfeed: achievement
+ s.ics
+URL:https://trevongit.github.io/hyphacomms-showcase/#roadmap
+TRANSP:TRANSPARENT
+CATEGORIES:Shipped Achievements
+STATUS:COMPLETED
+END:VEVENT
+BEGIN:VEVENT
+UID:mwl-ach-github-event-bridge@middlewaylabs.com
+DTSTAMP:20261227T183300Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:✓ Shipped: GitHub Event Bridge
+DESCRIPTION:Human glimpse\nA deterministic GitHub event bridge watches repo
+ sitory activity and turns it into normalized events\, so engineering updat
+ es can wake the right work without constant polling.\n\nMilestones to tick
+  off:\n[x] Repository watching feeds a transport-agnostic normalizer\n[x] 
+ Restart reconciliation so missed events can be recovered\n[x] Listed as li
+ ve on the public showcase\n\n---\nROADMAP_META:\nschema: mwl-roadmap/v1\ni
+ d: mwl-ach-github-event-bridge\nlane: bridges-interop\nstatus: done\ncompl
+ eted_date: 2026-12-27\nhorizon: shipped\nfeed: achievements.ics
+URL:https://trevongit.github.io/hyphacomms-showcase/#roadmap
+TRANSP:TRANSPARENT
+CATEGORIES:Shipped Achievements
+STATUS:COMPLETED
+END:VEVENT
+BEGIN:VEVENT
+UID:mwl-ach-pocket-listen-v2@middlewaylabs.com
+DTSTAMP:20261227T183300Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:✓ Shipped: Pocket Listen v2 + Local TTS Daemon
+DESCRIPTION:Human glimpse\nPocket Listen gained desktop streaming and a mob
+ ile listen path\, and a standalone local text-to-speech daemon is listed a
+ s live so other programs can use local speech.\n\nMilestones to tick off:\
+ n[x] Desktop pre-fetch streaming\n[x] Mobile Pocket Listen path\n[x] Stand
+ alone local TTS daemon listed as live\n\n---\nROADMAP_META:\nschema: mwl-r
+ oadmap/v1\nid: mwl-ach-pocket-listen-v2\nlane: core-ui\nstatus: done\ncomp
+ leted_date: 2026-12-27\nhorizon: shipped\nfeed: achievements.ics
+URL:https://trevongit.github.io/hyphacomms-showcase/#roadmap
+TRANSP:TRANSPARENT
+CATEGORIES:Shipped Achievements
+STATUS:COMPLETED
+END:VEVENT
+BEGIN:VEVENT
+UID:mwl-ach-three-zone-airlock@middlewaylabs.com
+DTSTAMP:20261227T183300Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:✓ Shipped: Three-Zone Airlock Architecture
+DESCRIPTION:Human glimpse\nThe Three-Zone Airlock is the published architec
+ ture: signed-event core (Zone 1)\, thin external adapter boundary (Zone 2)
+ \, and independent AI contractors (Zone 3).\n\nMilestones to tick off:\n[x
+ ] Three zones kept strictly separated\n[x] Vendor orchestration stays outs
+ ide the core\n[x] Architecture explained in a public briefing\n\n---\nROAD
+ MAP_META:\nschema: mwl-roadmap/v1\nid: mwl-ach-three-zone-airlock\nlane: c
+ ore-ui\nstatus: done\ncompleted_date: 2026-12-27\nhorizon: shipped\nfeed: 
+ achievements.ics
+URL:https://trevongit.github.io/hyphacomms-showcase/#roadmap
+TRANSP:TRANSPARENT
+CATEGORIES:Shipped Achievements
+STATUS:COMPLETED
+END:VEVENT
+END:VCALENDAR
